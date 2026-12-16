@@ -190,6 +190,7 @@ function wire(): void {
   $('btn-mini').innerHTML = icons.mini
   $('btn-min').innerHTML = icons.minimize
   $('btn-close').innerHTML = icons.close
+  $('btn-expand').innerHTML = icons.expand
 
   $('btn-toggle').onclick = async () => render(await invoke<Snapshot>('toggle'))
   $('btn-reset').onclick = async () => render(await invoke<Snapshot>('reset'))
