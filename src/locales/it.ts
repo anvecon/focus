@@ -33,7 +33,6 @@ export const it: Dict = {
   shortcutHint: 'Avvia / pausa: Ctrl+Alt+P',
   taskbar: 'Barra delle applicazioni',
   trayAlwaysTitle: 'Mostra il tempo rimanente accanto all’orologio',
-  trayAlwaysBody: 'Windows nasconde le nuove icone dell’area di notifica sotto la freccia ^. Nella pagina che si apre, attiva Anvecon Focus in "Altre icone dell’area di notifica".',
   openTraySettings: 'Apri l’impostazione di Windows',
   trayHint: 'Vedi il tempo accanto all’orologio',
   trayHintAction: 'Configura',

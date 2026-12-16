@@ -33,7 +33,6 @@ export const zhCN: Dict = {
   shortcutHint: '开始 / 暂停：Ctrl+Alt+P',
   taskbar: '任务栏',
   trayAlwaysTitle: '在时钟旁显示剩余时间',
-  trayAlwaysBody: 'Windows 会将新的托盘图标隐藏在 ^ 箭头下。在打开的页面中，于“其他系统托盘图标”下打开 Anvecon Focus。',
   openTraySettings: '打开 Windows 设置',
   trayHint: '在时钟旁查看时间',
   trayHintAction: '设置',

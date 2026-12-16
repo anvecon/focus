@@ -33,7 +33,6 @@ export const fr: Dict = {
   shortcutHint: 'Démarrer / mettre en pause : Ctrl+Alt+P',
   taskbar: 'Barre des tâches',
   trayAlwaysTitle: 'Afficher le temps restant à côté de l’horloge',
-  trayAlwaysBody: 'Windows masque les nouvelles icônes sous la flèche ^. Sur la page qui s’ouvre, activez Anvecon Focus sous « Autres icônes de la barre d’état système ».',
   openTraySettings: 'Ouvrir le paramètre Windows',
   trayHint: 'Voir le temps à côté de l’horloge',
   trayHintAction: 'Configurer',

@@ -33,7 +33,6 @@ export const uk: Dict = {
   shortcutHint: 'Почати / пауза: Ctrl+Alt+P',
   taskbar: 'Панель завдань',
   trayAlwaysTitle: 'Показувати час, що залишився, біля годинника',
-  trayAlwaysBody: 'Windows ховає нові значки трею під стрілкою ^. На сторінці, що відкриється, увімкніть Anvecon Focus у розділі «Інші значки в області сповіщень».',
   openTraySettings: 'Відкрити параметри Windows',
   trayHint: 'Час біля годинника',
   trayHintAction: 'Налаштувати',

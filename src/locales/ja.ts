@@ -33,7 +33,6 @@ export const ja: Dict = {
   shortcutHint: '開始 / 一時停止: Ctrl+Alt+P',
   taskbar: 'タスク バー',
   trayAlwaysTitle: '残り時間を時計の横に表示する',
-  trayAlwaysBody: 'Windows は新しいトレイ アイコンを ^ 矢印の下に隠します。開いたページの「その他のシステム トレイ アイコン」で Anvecon Focus をオンにしてください。',
   openTraySettings: 'Windows の設定を開く',
   trayHint: '時計の横に時間を表示',
   trayHintAction: '設定する',

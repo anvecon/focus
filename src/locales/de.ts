@@ -33,7 +33,6 @@ export const de: Dict = {
   shortcutHint: 'Starten / Anhalten: Ctrl+Alt+P',
   taskbar: 'Taskleiste',
   trayAlwaysTitle: 'Verbleibende Zeit neben der Uhr anzeigen',
-  trayAlwaysBody: 'Windows blendet neue Infobereichsymbole unter dem Pfeil ^ aus. Auf der geöffneten Seite unter „Andere Infobereichsymbole“ Anvecon Focus einschalten.',
   openTraySettings: 'Windows-Einstellung öffnen',
   trayHint: 'Zeit neben der Uhr anzeigen',
   trayHintAction: 'Einrichten',

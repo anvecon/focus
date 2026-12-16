@@ -33,7 +33,6 @@ export const es: Dict = {
   shortcutHint: 'Iniciar / pausar: Ctrl+Alt+P',
   taskbar: 'Barra de tareas',
   trayAlwaysTitle: 'Mostrar el tiempo restante junto al reloj',
-  trayAlwaysBody: 'Windows oculta los iconos nuevos de la bandeja bajo la flecha ^. En la página que se abre, activa Anvecon Focus en «Otros iconos de la bandeja del sistema».',
   openTraySettings: 'Abrir configuración de Windows',
   trayHint: 'Ver el tiempo junto al reloj',
   trayHintAction: 'Configurar',

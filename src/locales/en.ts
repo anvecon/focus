@@ -33,7 +33,6 @@ export const en: Dict = {
   shortcutHint: 'Start / pause: Ctrl+Alt+P',
   taskbar: 'Taskbar',
   trayAlwaysTitle: 'Show the time left next to the clock',
-  trayAlwaysBody: 'Windows hides new tray icons under the ^ arrow. On the page that opens, turn on Anvecon Focus under "Other system tray icons".',
   openTraySettings: 'Open Windows setting',
   trayHint: 'See the time next to the clock',
   trayHintAction: 'Set up',

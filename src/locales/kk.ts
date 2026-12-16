@@ -33,7 +33,6 @@ export const kk: Dict = {
   shortcutHint: 'Бастау / кідірту: Ctrl+Alt+P',
   taskbar: 'Тапсырмалар тақтасы',
   trayAlwaysTitle: 'Қалған уақытты сағаттың жанында көрсету',
-  trayAlwaysBody: 'Windows жаңа науа белгішелерін ^ көрсеткісінің астына жасырады. Ашылған бетте «Жүйелік науаның басқа белгішелері» бөлімінде Anvecon Focus-ты қосу жеткілікті.',
   openTraySettings: 'Windows параметрін ашу',
   trayHint: 'Уақытты сағаттың жанынан көр',
   trayHintAction: 'Баптау',

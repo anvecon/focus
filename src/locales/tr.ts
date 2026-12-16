@@ -32,7 +32,6 @@ export const tr = {
   shortcutHint: 'Başlat / duraklat: Ctrl+Alt+P',
   taskbar: 'Görev çubuğu',
   trayAlwaysTitle: 'Kalan süreyi saatin yanında göster',
-  trayAlwaysBody: 'Windows yeni tepsi simgelerini ^ okunun altına gizler. Açılan sayfada "Diğer sistem tepsisi simgeleri" bölümünde Anvecon Focus\'u açman yeterli.',
   openTraySettings: 'Windows ayarını aç',
   trayHint: 'Süreyi saatin yanında gör',
   trayHintAction: 'Ayarla',

@@ -33,7 +33,6 @@ export const az: Dict = {
   shortcutHint: 'Başlat / dayandır: Ctrl+Alt+P',
   taskbar: 'Tapşırıqlar paneli',
   trayAlwaysTitle: 'Qalan vaxtı saatın yanında göstər',
-  trayAlwaysBody: 'Windows yeni nimçə nişanlarını ^ oxunun altında gizlədir. Açılan səhifədə "Digər sistem nimçəsi nişanları" bölməsində Anvecon Focus\'u aktiv etməyin kifayətdir.',
   openTraySettings: 'Windows parametrini aç',
   trayHint: 'Vaxtı saatın yanında gör',
   trayHintAction: 'Qur',

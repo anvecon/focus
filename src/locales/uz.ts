@@ -33,7 +33,6 @@ export const uz: Dict = {
   shortcutHint: 'Boshlash / pauza: Ctrl+Alt+P',
   taskbar: 'Vazifalar paneli',
   trayAlwaysTitle: 'Qolgan vaqtni soat yonida ko‘rsatish',
-  trayAlwaysBody: 'Windows yangi tray belgilarini ^ strelkasi ostiga yashiradi. Ochilgan sahifada “Boshqa tizim tray belgilari” bo‘limida Anvecon Focus’ni yoqing.',
   openTraySettings: 'Windows sozlamasini ochish',
   trayHint: 'Vaqtni soat yonida ko‘rish',
   trayHintAction: 'Sozlash',
