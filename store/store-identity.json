@@ -1,0 +1,14 @@
+{
+  "_readme": [
+    "Microsoft Store package identity, from Partner Center > Anvecon Focus > Product management > Product identity.",
+    "Name reserved 2026-12-16 as an MSIX app; Store ID 9NZZG6MWSBS9. Submit within three months or the reservation lapses.",
+    "These values are public (every installed package shows them), so this file is committed.",
+    "applicationId is ours: keep it unchanged after the first release."
+  ],
+  "identityName": "Anvecon.AnveconFocus",
+  "publisher": "CN=B63C8C49-687D-45E7-8121-B8CBC47A46EF",
+  "publisherDisplayName": "Anvecon",
+  "applicationId": "AnveconFocus",
+  "storeId": "9NZZG6MWSBS9",
+  "packageFamilyName": "Anvecon.AnveconFocus_8d3pq7gs98f4j"
+}
