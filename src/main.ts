@@ -102,7 +102,7 @@ function renderToday(): void {
 async function sendTexts(): Promise<void> {
   const keys = [
     'focus', 'shortBreak', 'longBreak', 'paused', 'focusDoneTitle', 'focusDoneBody',
-    'breakDoneTitle', 'breakDoneBody', 'trayShow', 'trayToggle', 'trayQuit',
+    'breakDoneTitle', 'breakDoneBody', 'trayShow', 'trayToggle', 'trayQuit', 'hiddenTitle', 'hiddenBody',
   ] as const
   await invoke('set_texts', { texts: Object.fromEntries(keys.map((k) => [k, t[k]])) })
 }
@@ -218,7 +218,8 @@ function wire(): void {
   $('btn-mini').onclick = () => void setMini(true)
   $('btn-expand').onclick = () => void setMini(false)
   $('btn-min').onclick = () => void win.minimize()
-  $('btn-close').onclick = () => void win.hide()
+  // Goes through CloseRequested, which hides to the tray (and shows the one-time tip).
+  $('btn-close').onclick = () => void win.close()
 
   $('view-settings').addEventListener('change', async (e) => {
     const target = e.target as HTMLInputElement

@@ -35,6 +35,8 @@ struct Texts {
     tray_show: String,
     tray_toggle: String,
     tray_quit: String,
+    hidden_title: String,
+    hidden_body: String,
 }
 
 impl Default for Texts {
@@ -51,6 +53,8 @@ impl Default for Texts {
             tray_show: "Show".into(),
             tray_toggle: "Start / Pause".into(),
             tray_quit: "Quit".into(),
+            hidden_title: "Anvecon Focus is still running".into(),
+            hidden_body: "The timer keeps going in the tray. Click the icon next to the clock to open it; right-click > Quit to close.".into(),
         }
     }
 }
@@ -177,6 +181,19 @@ fn notify_completed<R: Runtime>(app: &AppHandle<R>, done: &Completed) {
     };
     let _ = app.notification().builder().title(title).body(body).show();
     let _ = app.emit("timer:completed", done);
+}
+
+/// The first time the window goes to the tray, say that the app is still running.
+fn first_hide_tip<R: Runtime>(app: &AppHandle<R>) {
+    use tauri_plugin_store::StoreExt;
+    let Ok(store) = app.store("focus.json") else { return };
+    if store.get("hiddenTipShown").and_then(|v| v.as_bool()) == Some(true) {
+        return;
+    }
+    let t = app.state::<AppState>().texts.lock().unwrap().clone();
+    let _ = app.notification().builder().title(t.hidden_title).body(t.hidden_body).show();
+    store.set("hiddenTipShown", true);
+    let _ = store.save();
 }
 
 fn show_main<R: Runtime>(app: &AppHandle<R>) {
@@ -357,6 +374,7 @@ pub fn run() {
             if let WindowEvent::CloseRequested { api, .. } = event {
                 api.prevent_close();
                 let _ = window.hide();
+                first_hide_tip(window.app_handle());
             }
         })
         .invoke_handler(tauri::generate_handler![
