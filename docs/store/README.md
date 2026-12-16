@@ -12,8 +12,7 @@ Drafts for the Store listing live here, one per package language. Package identi
 | `tools/validate.py` | Checks every listing against Partner Center limits and the no-"Pomodoro" rule |
 | `../../PRIVACY.md` | Privacy policy; its public URL goes into the listing |
 
-Open before submitting: the website and privacy policy URLs (`TODO` in `listing-en.md`) need the
-repository or page to be public first.
+Website and privacy policy URLs point to the public repository github.com/anvecon/focus.
 
 ## Lines every listing must carry
 

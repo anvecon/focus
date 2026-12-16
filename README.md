@@ -32,6 +32,10 @@ npm run dist:win      # NSIS installer
 npm run dist:store    # Microsoft Store build (offline WebView2 installer)
 ```
 
+## Privacy
+
+No data leaves your computer and the app makes no network connection. See [PRIVACY.md](PRIVACY.md).
+
 ## License
 
 Apache-2.0. See LICENSE and NOTICE; the Anvecon name and logo are not licensed.

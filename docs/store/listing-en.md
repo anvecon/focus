@@ -107,12 +107,13 @@ Not needed for the first submission: the Store then uses the package logos.
 
 ## Additional information
 
-- Website: TODO (GitHub repository or anvecon.com page, not public yet)
+- Website: https://github.com/anvecon/focus
 - Support contact: contact@anvecon.com
-- Privacy policy URL: TODO (where PRIVACY.md is published)
+- Privacy policy URL: https://github.com/anvecon/focus/blob/main/PRIVACY.md
 - Copyright and trademark info: Copyright © 2026 Anvecon. Anvecon, ANVECON and the Anvecon logo
   are trademarks of their owner.
-- Additional license terms: Licensed under the Apache License 2.0.
+- Additional license terms: Licensed under the Apache License 2.0:
+  https://github.com/anvecon/focus/blob/main/LICENSE
 - Developed by: Anvecon
 - Pricing: Free
 - Age rating: complete the IARC questionnaire; the app has no user-generated content, no
