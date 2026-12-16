@@ -1,4 +1,5 @@
 mod timer;
+mod tray_badge;
 
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
@@ -6,9 +7,12 @@ use std::time::{Duration, Instant};
 use serde::Deserialize;
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::image::Image;
+use tauri::window::{ProgressBarState, ProgressBarStatus};
 use tauri::{AppHandle, Emitter, Manager, Runtime, State, WindowEvent};
 use tauri_plugin_notification::NotificationExt;
 use timer::{Completed, Config, Phase, Snapshot, Timer};
+use tray_badge::{Badge, Painter};
 
 const TRAY_ID: &str = "main";
 const PRODUCT_NAME: &str = "Anvecon Focus";
@@ -51,9 +55,19 @@ impl Default for Texts {
     }
 }
 
+/// What the tray icon and taskbar button show now, so they change only when needed.
+#[derive(Default)]
+struct Shown {
+    badge: Option<Option<Badge>>,
+    /// (0 idle, 1 running, 2 paused; percent done)
+    progress: Option<(u8, u64)>,
+}
+
 struct AppState {
     timer: Mutex<Timer>,
     texts: Mutex<Texts>,
+    painter: Painter,
+    shown: Mutex<Shown>,
     epoch: Instant,
 }
 
@@ -86,12 +100,71 @@ fn update_tray<R: Runtime>(app: &AppHandle<R>, snap: &Snapshot, texts: &Texts) {
     }
 }
 
+fn phase_rgb(p: Phase) -> [u8; 3] {
+    match p {
+        Phase::Focus => [0x1c, 0x64, 0x85],
+        Phase::ShortBreak => [0x2f, 0x8f, 0x6b],
+        Phase::LongBreak => [0x6a, 0x55, 0xc6],
+    }
+}
+
+/// Untouched phase (stopped at full length) shows the plain app icon.
+fn is_idle(snap: &Snapshot) -> bool {
+    !snap.running && snap.remaining_ms >= snap.duration_ms
+}
+
+/// Tray badge with the minutes left, and the taskbar button's progress bar.
+fn update_indicators<R: Runtime>(app: &AppHandle<R>, snap: &Snapshot) {
+    let state = app.state::<AppState>();
+    let mut shown = state.shown.lock().unwrap();
+
+    let badge = if is_idle(snap) {
+        None
+    } else if snap.running {
+        let minutes = (snap.remaining_ms.div_ceil(60_000) as u32).max(1);
+        Some(Badge::Minutes { rgb: phase_rgb(snap.phase), minutes })
+    } else {
+        Some(Badge::Paused)
+    };
+    if shown.badge != Some(badge) {
+        if let Some(tray) = app.tray_by_id(TRAY_ID) {
+            let image = badge
+                .and_then(|b| state.painter.render(b))
+                .map(|rgba| Image::new_owned(rgba, tray_badge::SIZE, tray_badge::SIZE))
+                .or_else(|| app.default_window_icon().cloned());
+            let _ = tray.set_icon(image);
+        }
+        shown.badge = Some(badge);
+    }
+
+    let status = if is_idle(snap) {
+        None
+    } else if snap.running {
+        Some(ProgressBarStatus::Normal)
+    } else {
+        Some(ProgressBarStatus::Paused)
+    };
+    let done = snap.duration_ms.saturating_sub(snap.remaining_ms);
+    let pct = (done * 100).checked_div(snap.duration_ms).unwrap_or(0);
+    let key = (if is_idle(snap) { 0 } else if snap.running { 1 } else { 2 }, pct);
+    if shown.progress != Some(key) {
+        if let Some(w) = app.get_webview_window("main") {
+            let _ = w.set_progress_bar(ProgressBarState {
+                status: Some(status.unwrap_or(ProgressBarStatus::None)),
+                progress: status.map(|_| pct),
+            });
+        }
+        shown.progress = Some(key);
+    }
+}
+
 /// Push the current state to the web UI and the tray.
 fn publish<R: Runtime>(app: &AppHandle<R>) -> Snapshot {
     let state = app.state::<AppState>();
     let snap = state.timer.lock().unwrap().snapshot(state.now());
     let texts = state.texts.lock().unwrap().clone();
     update_tray(app, &snap, &texts);
+    update_indicators(app, &snap);
     let _ = app.emit("timer:state", &snap);
     snap
 }
@@ -213,6 +286,8 @@ pub fn run() {
         .manage(AppState {
             timer: Mutex::new(Timer::new(Config::default())),
             texts: Mutex::new(Texts::default()),
+            painter: Painter::load(),
+            shown: Mutex::new(Shown::default()),
             epoch: Instant::now(),
         })
         .setup(|app| {

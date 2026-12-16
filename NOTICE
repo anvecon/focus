@@ -12,5 +12,7 @@ Third-party components bundled with the application:
 - Tauri, its plugins (notification, store, autostart, global-shortcut,
   single-instance) and @tauri-apps/api, MIT OR Apache-2.0,
   The Tauri Programme within The Commons Conservancy
+- ab_glyph, owned_ttf_parser (Apache-2.0) and ttf-parser (MIT OR Apache-2.0),
+  used to draw the tray badge with the system's own Segoe UI font (not shipped)
 - Rust crates compiled into the executable are MIT and/or Apache-2.0
   licensed; the full list is produced by `cargo tree` in src-tauri/.
