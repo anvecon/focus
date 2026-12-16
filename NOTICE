@@ -1,0 +1,16 @@
+Anvecon Focus
+Copyright 2026 Anvecon
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Anvecon, ANVECON and the Anvecon logo are trademarks of their owner. The
+Apache License does not grant permission to use these names or marks
+(Section 6).
+Forks and redistributions must use a different product name and logo.
+
+Third-party components bundled with the application:
+- Tauri, its plugins (notification, store, autostart, global-shortcut,
+  single-instance) and @tauri-apps/api, MIT OR Apache-2.0,
+  The Tauri Programme within The Commons Conservancy
+- Rust crates compiled into the executable are MIT and/or Apache-2.0
+  licensed; the full list is produced by `cargo tree` in src-tauri/.

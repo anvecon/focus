@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anvecon Focus</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app" data-phase="focus">
+      <header class="titlebar" data-tauri-drag-region>
+        <span class="brand" id="brand" data-tauri-drag-region></span>
+        <div class="tb-actions">
+          <button class="tb" id="btn-mini" data-i18n-title="miniMode"></button>
+          <button class="tb" id="btn-min" data-i18n-title="minimize"></button>
+          <button class="tb close" id="btn-close" data-i18n-title="hideToTray"></button>
+        </div>
+      </header>
+
+      <main class="view" id="view-timer" data-tauri-drag-region>
+        <nav class="phases" role="tablist">
+          <button class="chip" data-phase="focus" data-i18n="focus"></button>
+          <button class="chip" data-phase="shortBreak" data-i18n="shortBreak"></button>
+          <button class="chip" data-phase="longBreak" data-i18n="longBreak"></button>
+        </nav>
+
+        <div class="ring" data-tauri-drag-region>
+          <svg viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="track" cx="120" cy="120" r="108" />
+            <circle class="progress" id="progress" cx="120" cy="120" r="108" />
+          </svg>
+          <div class="readout" data-tauri-drag-region>
+            <div class="time" id="time" data-tauri-drag-region>25:00</div>
+            <div class="phase-label" id="phase-label"></div>
+          </div>
+        </div>
+
+        <div class="dots" id="dots"></div>
+
+        <div class="controls" data-tauri-drag-region>
+          <button class="round secondary" id="btn-reset" data-i18n-title="reset"></button>
+          <button class="primary" id="btn-toggle"></button>
+          <button class="round secondary" id="btn-skip" data-i18n-title="skip"></button>
+          <button class="round secondary" id="btn-expand" data-i18n-title="expand"></button>
+        </div>
+
+        <footer class="footer">
+          <span id="today"></span>
+          <button class="link" id="btn-settings" data-i18n-title="settings"></button>
+        </footer>
+      </main>
+
+      <section class="view" id="view-settings" hidden>
+        <div class="settings-head">
+          <button class="round secondary" id="btn-back" data-i18n-title="back"></button>
+          <h1 data-i18n="settings"></h1>
+        </div>
+
+        <h2 data-i18n="durations"></h2>
+        <div class="grid3">
+          <label><span data-i18n="focusMinutes"></span><input type="number" min="1" max="180" id="set-focusMin" /></label>
+          <label><span data-i18n="shortMinutes"></span><input type="number" min="1" max="180" id="set-shortMin" /></label>
+          <label><span data-i18n="longMinutes"></span><input type="number" min="1" max="180" id="set-longMin" /></label>
+        </div>
+        <label class="inline">
+          <span data-i18n="longEvery"></span>
+          <input type="number" min="1" max="12" id="set-longEvery" />
+          <span data-i18n="longEveryUnit"></span>
+        </label>
+
+        <h2 data-i18n="behaviour"></h2>
+        <label class="switch"><input type="checkbox" id="set-autoStartBreaks" /><span data-i18n="autoStartBreaks"></span></label>
+        <label class="switch"><input type="checkbox" id="set-autoStartFocus" /><span data-i18n="autoStartFocus"></span></label>
+        <label class="switch"><input type="checkbox" id="set-sound" /><span data-i18n="sound"></span></label>
+        <label class="switch"><input type="checkbox" id="set-autostart" /><span data-i18n="launchAtLogin"></span></label>
+
+        <h2 data-i18n="language"></h2>
+        <select id="set-lang"></select>
+
+        <p class="hint" data-i18n="shortcutHint"></p>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

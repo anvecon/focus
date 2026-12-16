@@ -1,0 +1,30 @@
+{
+  "name": "anvecon-focus",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Anvecon Focus: a focus timer in the system tray",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\" && cargo test --manifest-path src-tauri/Cargo.toml",
+    "test:web": "node --test \"test/**/*.test.ts\"",
+    "tauri": "tauri",
+    "app:test": "tauri build --debug --no-bundle --config src-tauri/tauri.test.conf.json",
+    "dist:win": "tauri build",
+    "dist:store": "tauri build --no-bundle && tauri bundle --config src-tauri/tauri.microsoftstore.conf.json"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-autostart": "^2.7.0",
+    "@tauri-apps/plugin-store": "^2.5.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "productName": "Anvecon Focus TEST",
+  "identifier": "com.anvecon.focus.test",
+  "app": { "windows": [{ "label": "main", "title": "[TEST] Anvecon Focus", "width": 360, "height": 540, "minWidth": 320, "minHeight": 480, "decorations": false, "transparent": true, "shadow": true, "visible": false, "center": true }] }
+}
