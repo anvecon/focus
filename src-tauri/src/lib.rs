@@ -204,6 +204,18 @@ fn build_tray_menu<R: Runtime>(app: &AppHandle<R>, t: &Texts) -> tauri::Result<M
     Menu::with_items(app, &[&show, &toggle, &sep, &quit])
 }
 
+/// Opens Windows Settings > Personalization > Taskbar, where the user can keep
+/// the tray icon next to the clock. Apps cannot (and should not) set this.
+#[tauri::command]
+fn open_tray_settings() -> Result<(), String> {
+    #[cfg(windows)]
+    std::process::Command::new("explorer.exe")
+        .arg("ms-settings:taskbar")
+        .spawn()
+        .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 #[tauri::command]
 fn get_state(app: AppHandle) -> Snapshot {
     publish(&app)
@@ -348,7 +360,7 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
-            get_state, toggle, reset, skip, set_phase, set_config, set_texts
+            get_state, toggle, reset, skip, set_phase, set_config, set_texts, open_tray_settings
         ])
         .run(tauri::generate_context!())
         .expect("error while running Anvecon Focus");

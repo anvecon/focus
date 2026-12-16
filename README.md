@@ -11,6 +11,14 @@ A small focus timer (work / short break / long break cycles) that lives in the W
 - Daily totals stored only on this computer
 - Turkish and English UI; Mica backdrop on Windows 11
 
+## Keep the timer next to the clock
+
+Windows 11 hides new tray icons under the **^** arrow, and apps cannot change that themselves. To see the minutes left at a glance, turn the icon on once:
+
+**Settings › Personalization › Taskbar › Other system tray icons › Anvecon Focus: On**
+
+The app opens this page for you: **Settings › Taskbar › Open Windows setting**, or **Set up** on the tip shown at first launch.
+
 ## Development
 
 Needs Node.js, Rust (MSVC toolchain) and the Microsoft C++ Build Tools ("Desktop development with C++").

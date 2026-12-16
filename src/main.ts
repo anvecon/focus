@@ -149,6 +149,13 @@ function showView(name: 'timer' | 'settings'): void {
   if (name === 'settings') fillSettingsForm()
 }
 
+/** One-time tip on first launch: where to keep the tray icon visible. */
+async function dismissTrayHint(): Promise<void> {
+  $('tray-hint').hidden = true
+  await store.set('trayHintDismissed', true)
+  await store.save()
+}
+
 // ---------- window ----------
 
 async function setMini(on: boolean): Promise<void> {
@@ -191,6 +198,7 @@ function wire(): void {
   $('btn-min').innerHTML = icons.minimize
   $('btn-close').innerHTML = icons.close
   $('btn-expand').innerHTML = icons.expand
+  $('btn-hint-close').innerHTML = icons.close
 
   $('btn-toggle').onclick = async () => render(await invoke<Snapshot>('toggle'))
   $('btn-reset').onclick = async () => render(await invoke<Snapshot>('reset'))
@@ -198,6 +206,13 @@ function wire(): void {
   for (const chip of document.querySelectorAll<HTMLElement>('.chip')) {
     chip.onclick = async () => render(await invoke<Snapshot>('set_phase', { phase: chip.dataset.phase }))
   }
+  const openTraySettings = () => void invoke('open_tray_settings')
+  $('btn-tray-settings').onclick = openTraySettings
+  $('btn-hint-open').onclick = () => {
+    openTraySettings()
+    void dismissTrayHint()
+  }
+  $('btn-hint-close').onclick = () => void dismissTrayHint()
   $('btn-settings').onclick = () => showView('settings')
   $('btn-back').onclick = () => showView('timer')
   $('btn-mini').onclick = () => void setMini(true)
@@ -239,6 +254,7 @@ async function main(): Promise<void> {
   await sendTexts()
   render(await invoke<Snapshot>('set_config', { config: toTimerConfig(settings) }))
   $<HTMLInputElement>('set-autostart').checked = await isEnabled().catch(() => false)
+  $('tray-hint').hidden = (await store.get('trayHintDismissed')) === true
 
   await listen<Snapshot>('timer:state', (e) => render(e.payload))
   await listen<Completed>('timer:completed', async (e) => {

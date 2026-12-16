@@ -167,6 +167,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .link { border: 0; background: transparent; color: var(--muted); padding: 6px; border-radius: 8px; display: grid; }
 .link:hover { background: var(--line); color: var(--text); }
 
+.hint-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 -4px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 10px;
+  background: var(--line);
+  font-size: 12.5px;
+}
+.hint-bar span { flex: 1; }
+.hint-action { border: 0; background: transparent; color: var(--accent); font-weight: 600; padding: 4px 8px; border-radius: 6px; }
+.hint-action:hover { background: var(--line); }
+.hint-close { border: 0; background: transparent; color: var(--muted); width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; }
+.hint-close svg { width: 13px; height: 13px; }
+.hint-close:hover { background: var(--line); color: var(--text); }
+.app.mini .hint-bar { display: none; }
+
 /* ---------- settings ---------- */
 #view-settings { align-items: stretch; overflow-y: auto; gap: 6px; padding-top: 8px; scrollbar-width: thin; scrollbar-color: var(--track) transparent; }
 /* A scrolling flex column would otherwise squeeze rows and clip the back button. */
@@ -190,6 +209,10 @@ input[type='number']:focus, select:focus { outline: 2px solid var(--accent); out
 .inline input { width: 64px; }
 .switch { display: flex; align-items: center; gap: 10px; padding: 2px 0; font-size: 13px; cursor: pointer; }
 .switch input { width: 16px; height: 16px; accent-color: var(--accent); }
+.setting-block { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 13px; }
+.setting-block p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.pill { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-size: 12.5px; }
+.pill:hover { border-color: var(--accent); }
 .hint { margin: auto 0 0; padding-top: 8px; color: var(--muted); font-size: 12px; }
 
 /* ---------- mini mode ---------- */

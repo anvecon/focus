@@ -44,6 +44,12 @@
           <button class="round secondary" id="btn-expand" data-i18n-title="expand"></button>
         </div>
 
+        <div class="hint-bar" id="tray-hint" hidden>
+          <span data-i18n="trayHint"></span>
+          <button class="hint-action" id="btn-hint-open" data-i18n="trayHintAction"></button>
+          <button class="hint-close" id="btn-hint-close" data-i18n-title="dismiss"></button>
+        </div>
+
         <footer class="footer">
           <span id="today"></span>
           <button class="link" id="btn-settings" data-i18n-title="settings"></button>
@@ -73,6 +79,13 @@
         <label class="switch"><input type="checkbox" id="set-autoStartFocus" /><span data-i18n="autoStartFocus"></span></label>
         <label class="switch"><input type="checkbox" id="set-sound" /><span data-i18n="sound"></span></label>
         <label class="switch"><input type="checkbox" id="set-autostart" /><span data-i18n="launchAtLogin"></span></label>
+
+        <h2 data-i18n="taskbar"></h2>
+        <div class="setting-block">
+          <strong data-i18n="trayAlwaysTitle"></strong>
+          <p data-i18n="trayAlwaysBody"></p>
+          <button class="pill" id="btn-tray-settings" data-i18n="openTraySettings"></button>
+        </div>
 
         <h2 data-i18n="language"></h2>
         <select id="set-lang"></select>
