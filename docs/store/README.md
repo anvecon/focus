@@ -8,3 +8,22 @@ Drafts for the Store listing live here (`listing-<code>.md`, one per package lan
   - tr: "Kalan dakika saatin yanındaki simgede görünür. Windows yeni simgeleri ^ okunun altına gizler; Ayarlar › Kişiselleştirme › Görev çubuğu › Diğer sistem tepsisi simgeleri bölümünden bir kez açman yeterli (uygulama bu sayfayı senin için açar)."
   - en: "The tray icon shows the minutes left. Windows hides new tray icons under the ^ arrow; turn it on once in Settings › Personalization › Taskbar › Other system tray icons (the app opens that page for you)."
 - Do not use "Pomodoro" in the product name (trademark); describing the method in the text is fine.
+
+## Build and local test
+
+```bash
+npm run store:assets   # store/appx/ from _shared/brand/anvecon-focus/app-1024.png
+npm run dist:store     # release/Anvecon-Focus-<version>-store-x64.msix (unsigned; the Store signs it)
+```
+
+The package is unsigned, so to try it locally turn on Windows Developer Mode and register the
+staged folder (no install file needed; uninstall from Settings > Apps or `Remove-AppxPackage`):
+
+```powershell
+Add-AppxPackage -Register src-tauri\target\store\pkg\AppxManifest.xml
+start "shell:AppsFolder\Anvecon.AnveconFocus_8d3pq7gs98f4j!AnveconFocus"
+```
+
+Package-only behaviour (`src-tauri/src/packaged.rs`): start with Windows uses the manifest's
+`StartupTask` (off by default; Settings > Apps > Startup also lists it), and notifications use the
+package identity. Test these in the registered package, not in the debug build.
