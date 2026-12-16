@@ -1,6 +1,7 @@
 # Regenerates store/appx/ (MSIX visual assets) from the 1024 px icon master.
-# Usage: powershell -File scripts/store-assets.ps1 [-Source <png>]
-param([string]$Source = (Join-Path $PSScriptRoot '..\..\_shared\brand\anvecon-focus\app-1024.png'))
+# Usage: powershell -File scripts/store-assets.ps1 [-Brand <folder with app-1024.png and png/app-small-*.png>]
+param([string]$Brand = (Join-Path $PSScriptRoot '..\..\_shared\brand\anvecon-focus'))
+$Source = Join-Path $Brand 'app-1024.png'
 Add-Type -AssemblyName System.Drawing
 $out = Join-Path $PSScriptRoot '..\store\appx'
 New-Item -ItemType Directory -Force $out | Out-Null
@@ -23,7 +24,13 @@ function Save-Asset([string]$name, [int]$w, [int]$h, [double]$share) {
 foreach ($scale in 100, 125, 150, 200, 400) {
   $px = [int](44 * $scale / 100); Save-Asset "Square44x44Logo.scale-$scale.png" $px $px 1.0
 }
-foreach ($t in 16, 20, 24, 30, 32, 36, 40, 48, 60, 64, 72, 80, 96, 256) {
+# 16-24 px use the small-size master (thicker ring, no faint track), copied as rendered.
+foreach ($t in 16, 20, 24) {
+  foreach ($suffix in '', '_altform-unplated', '_altform-lightunplated') {
+    Copy-Item (Join-Path $Brand "png\app-small-$t.png") (Join-Path $out "Square44x44Logo.targetsize-$t$suffix.png")
+  }
+}
+foreach ($t in 30, 32, 36, 40, 48, 60, 64, 72, 80, 96, 256) {
   Save-Asset "Square44x44Logo.targetsize-$t.png" $t $t 1.0
   Save-Asset "Square44x44Logo.targetsize-${t}_altform-unplated.png" $t $t 1.0
   Save-Asset "Square44x44Logo.targetsize-${t}_altform-lightunplated.png" $t $t 1.0
