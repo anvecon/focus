@@ -6,7 +6,7 @@ import { load, type Store } from '@tauri-apps/plugin-store'
 import { disable, enable, isEnabled } from '@tauri-apps/plugin-autostart'
 import { PRODUCT_NAME } from './brand.ts'
 import { fill, formatMs } from './format.ts'
-import { dicts, langNames, resolveLang, type Dict, type Key, type Lang } from './i18n.ts'
+import { dicts, LANGUAGES, resolveLang, type Dict, type Key } from './i18n.ts'
 import { icons } from './icons.ts'
 import { DEFAULTS, sanitize, toTimerConfig, type Settings } from './settings.ts'
 import { chime } from './sound.ts'
@@ -46,8 +46,10 @@ let mini = false
 // ---------- rendering ----------
 
 function applyTexts(): void {
-  document.documentElement.lang = resolveLang(settings.lang, navigator.language)
+  document.documentElement.lang = resolveLang(settings.lang, navigator.languages)
   for (const el of document.querySelectorAll<HTMLElement>('[data-i18n]')) el.textContent = t[el.dataset.i18n as Key]
+  // Long phase names may be cut off in narrow languages; the full name stays in the tooltip.
+  for (const chip of document.querySelectorAll<HTMLElement>('.chip')) chip.title = chip.textContent ?? ''
   for (const el of document.querySelectorAll<HTMLElement>('[data-i18n-title]')) {
     const label = t[el.dataset.i18nTitle as Key]
     el.title = label
@@ -57,7 +59,7 @@ function applyTexts(): void {
   const sel = $<HTMLSelectElement>('set-lang')
   sel.innerHTML = ''
   sel.append(new Option(t.langAuto, 'auto'))
-  for (const l of Object.keys(langNames) as Lang[]) sel.append(new Option(langNames[l], l))
+  for (const l of LANGUAGES) sel.append(new Option(l.nativeName, l.code))
   sel.value = settings.lang
   renderToday()
   if (snap) render(snap)
@@ -108,9 +110,9 @@ async function sendTexts(): Promise<void> {
 }
 
 async function applySettings(next: Settings, persist: boolean): Promise<void> {
-  const langChanged = next.lang !== settings.lang || t !== dicts[resolveLang(next.lang, navigator.language)]
+  const langChanged = next.lang !== settings.lang || t !== dicts[resolveLang(next.lang, navigator.languages)]
   settings = next
-  t = dicts[resolveLang(settings.lang, navigator.language)]
+  t = dicts[resolveLang(settings.lang, navigator.languages)]
   render(await invoke<Snapshot>('set_config', { config: toTimerConfig(settings) }))
   if (langChanged) {
     applyTexts()
@@ -250,7 +252,7 @@ async function main(): Promise<void> {
   store = await load('focus.json', { defaults: {}, autoSave: false })
   settings = sanitize(await store.get('settings'))
   stats = ((await store.get('stats')) as Stats | undefined) ?? {}
-  t = dicts[resolveLang(settings.lang, navigator.language)]
+  t = dicts[resolveLang(settings.lang, navigator.languages)]
   applyTexts()
   await sendTexts()
   render(await invoke<Snapshot>('set_config', { config: toTimerConfig(settings) }))

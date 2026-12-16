@@ -4,7 +4,7 @@ import { DEFAULTS, sanitize, toTimerConfig } from '../src/settings.ts'
 
 test('sanitize falls back to defaults for junk', () => {
   assert.deepEqual(sanitize(null), DEFAULTS)
-  assert.deepEqual(sanitize({ focusMin: 'x', lang: 'de', sound: 1 }), DEFAULTS)
+  assert.deepEqual(sanitize({ focusMin: 'x', lang: 'xx', sound: 1 }), DEFAULTS)
 })
 
 test('sanitize clamps numbers', () => {

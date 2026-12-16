@@ -1,4 +1,4 @@
-import type { Lang } from './i18n.ts'
+import { isLang, type Lang } from './i18n.ts'
 
 export interface Settings {
   focusMin: number
@@ -53,7 +53,7 @@ export function sanitize(raw: unknown): Settings {
     autoStartBreaks: bool(r.autoStartBreaks, DEFAULTS.autoStartBreaks),
     autoStartFocus: bool(r.autoStartFocus, DEFAULTS.autoStartFocus),
     sound: bool(r.sound, DEFAULTS.sound),
-    lang: r.lang === 'tr' || r.lang === 'en' ? r.lang : 'auto',
+    lang: isLang(r.lang) ? r.lang : 'auto',
   }
 }
 

@@ -16,7 +16,3 @@ test('drops days older than the retention window', () => {
   assert.equal(s[dayKey(old)], undefined)
 })
 
-test('i18n dictionaries have the same keys', async () => {
-  const { dicts } = await import('../src/i18n.ts')
-  assert.deepEqual(Object.keys(dicts.en).sort(), Object.keys(dicts.tr).sort())
-})

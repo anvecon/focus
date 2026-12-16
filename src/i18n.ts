@@ -1,114 +1,73 @@
-export type Lang = 'tr' | 'en'
+/**
+ * Built-in i18n. `locales/tr.ts` is the source locale and defines the keys;
+ * to add a language, add `locales/<code>.ts` and one entry below.
+ */
+import { tr, type Dict } from './locales/tr.ts'
+import { en } from './locales/en.ts'
+import { ru } from './locales/ru.ts'
+import { uk } from './locales/uk.ts'
+import { az } from './locales/az.ts'
+import { kk } from './locales/kk.ts'
+import { uz } from './locales/uz.ts'
+import { de } from './locales/de.ts'
+import { fr } from './locales/fr.ts'
+import { es } from './locales/es.ts'
+import { it } from './locales/it.ts'
+import { ptBR } from './locales/pt-BR.ts'
+import { zhCN } from './locales/zh-CN.ts'
+import { ja } from './locales/ja.ts'
 
-const tr = {
-  focus: 'Odak',
-  shortBreak: 'Kısa mola',
-  longBreak: 'Uzun mola',
-  start: 'Başlat',
-  pause: 'Duraklat',
-  resume: 'Sürdür',
-  reset: 'Sıfırla',
-  skip: 'Atla',
-  settings: 'Ayarlar',
-  back: 'Geri',
-  miniMode: 'Mini mod',
-  expand: 'Büyüt',
-  minimize: 'Simge durumuna küçült',
-  hideToTray: 'Tepsiye gizle',
-  today: 'Bugün: {sessions} odak · {minutes} dk',
-  cycle: '{pos}/{total} — sonra uzun mola',
-  durations: 'Süreler (dakika)',
-  focusMinutes: 'Odak',
-  shortMinutes: 'Kısa mola',
-  longMinutes: 'Uzun mola',
-  longEvery: 'Uzun mola her',
-  longEveryUnit: 'odakta bir',
-  behaviour: 'Davranış',
-  autoStartBreaks: 'Molaları kendiliğinden başlat',
-  autoStartFocus: 'Odağı kendiliğinden başlat',
-  sound: 'Bitince ses çal',
-  launchAtLogin: 'Windows açılınca tepside başlat',
-  language: 'Dil',
-  langAuto: 'Sistem dili',
-  shortcutHint: 'Başlat / duraklat: Ctrl+Alt+P',
-  taskbar: 'Görev çubuğu',
-  trayAlwaysTitle: 'Kalan süreyi saatin yanında göster',
-  trayAlwaysBody: 'Windows yeni tepsi simgelerini ^ okunun altına gizler. Açılan sayfada "Diğer sistem tepsisi simgeleri" bölümünde Anvecon Focus\'u açman yeterli.',
-  openTraySettings: 'Windows ayarını aç',
-  trayHint: 'Süreyi saatin yanında gör',
-  trayHintAction: 'Ayarla',
-  dismiss: 'Kapat',
-  hiddenTitle: 'Anvecon Focus çalışmaya devam ediyor',
-  hiddenBody: 'Sayaç tepside sürüyor. Açmak için saatin yanındaki simgeye tıkla; kapatmak için sağ tık › Çık.',
-  paused: 'duraklatıldı',
-  focusDoneTitle: 'Odak bitti',
-  focusDoneBody: 'Mola zamanı.',
-  breakDoneTitle: 'Mola bitti',
-  breakDoneBody: 'Odaklanma zamanı.',
-  trayShow: 'Göster',
-  trayToggle: 'Başlat / Duraklat',
-  trayQuit: 'Çık',
-}
-
-export type Dict = typeof tr
+export type { Dict }
 export type Key = keyof Dict
 
-const en: Dict = {
-  focus: 'Focus',
-  shortBreak: 'Short break',
-  longBreak: 'Long break',
-  start: 'Start',
-  pause: 'Pause',
-  resume: 'Resume',
-  reset: 'Reset',
-  skip: 'Skip',
-  settings: 'Settings',
-  back: 'Back',
-  miniMode: 'Mini mode',
-  expand: 'Expand',
-  minimize: 'Minimize',
-  hideToTray: 'Hide to tray',
-  today: 'Today: {sessions} focus · {minutes} min',
-  cycle: '{pos}/{total} — then a long break',
-  durations: 'Durations (minutes)',
-  focusMinutes: 'Focus',
-  shortMinutes: 'Short break',
-  longMinutes: 'Long break',
-  longEvery: 'Long break every',
-  longEveryUnit: 'focus sessions',
-  behaviour: 'Behaviour',
-  autoStartBreaks: 'Start breaks automatically',
-  autoStartFocus: 'Start focus automatically',
-  sound: 'Play a sound when done',
-  launchAtLogin: 'Start in the tray when Windows starts',
-  language: 'Language',
-  langAuto: 'System language',
-  shortcutHint: 'Start / pause: Ctrl+Alt+P',
-  taskbar: 'Taskbar',
-  trayAlwaysTitle: 'Show the time left next to the clock',
-  trayAlwaysBody: 'Windows hides new tray icons under the ^ arrow. On the page that opens, turn on Anvecon Focus under "Other system tray icons".',
-  openTraySettings: 'Open Windows setting',
-  trayHint: 'See the time next to the clock',
-  trayHintAction: 'Set up',
-  dismiss: 'Dismiss',
-  hiddenTitle: 'Anvecon Focus is still running',
-  hiddenBody: 'The timer keeps going in the tray. Click the icon next to the clock to open it; right-click › Quit to close.',
-  paused: 'paused',
-  focusDoneTitle: 'Focus session done',
-  focusDoneBody: 'Time for a break.',
-  breakDoneTitle: 'Break is over',
-  breakDoneBody: 'Time to focus.',
-  trayShow: 'Show',
-  trayToggle: 'Start / Pause',
-  trayQuit: 'Quit',
+/** Language names are shown in their own language. */
+export const LANGUAGES = [
+  { code: 'tr', nativeName: 'Türkçe', dict: tr },
+  { code: 'en', nativeName: 'English', dict: en },
+  { code: 'ru', nativeName: 'Русский', dict: ru },
+  { code: 'uk', nativeName: 'Українська', dict: uk },
+  { code: 'az', nativeName: 'Azərbaycanca', dict: az },
+  { code: 'kk', nativeName: 'Қазақша', dict: kk },
+  { code: 'uz', nativeName: 'Oʻzbekcha', dict: uz },
+  { code: 'de', nativeName: 'Deutsch', dict: de },
+  { code: 'fr', nativeName: 'Français', dict: fr },
+  { code: 'es', nativeName: 'Español', dict: es },
+  { code: 'it', nativeName: 'Italiano', dict: it },
+  { code: 'pt-BR', nativeName: 'Português (Brasil)', dict: ptBR },
+  { code: 'zh-CN', nativeName: '简体中文', dict: zhCN },
+  { code: 'ja', nativeName: '日本語', dict: ja },
+] as const satisfies readonly { code: string; nativeName: string; dict: Dict }[]
+
+export type Lang = (typeof LANGUAGES)[number]['code']
+
+export const LANG_CODES: readonly Lang[] = LANGUAGES.map((l) => l.code)
+
+export const dicts = Object.fromEntries(LANGUAGES.map((l) => [l.code, l.dict])) as Record<Lang, Dict>
+
+export function isLang(v: unknown): v is Lang {
+  return typeof v === 'string' && (LANG_CODES as readonly string[]).includes(v)
 }
 
-export const dicts: Record<Lang, Dict> = { tr, en }
+const normalize = (tag: string) => tag.trim().replace(/_/g, '-').toLowerCase()
+const baseOf = (tag: string) => tag.split('-')[0]
 
-/** Language names are shown in their own language. */
-export const langNames: Record<Lang, string> = { tr: 'Türkçe', en: 'English' }
+/**
+ * Best supported language for the OS's preferred tags: exact match first, then
+ * the same base language (pt-PT → pt-BR, zh-TW → zh-CN, az-Latn-AZ → az).
+ * English when nothing matches.
+ */
+export function matchLang(preferred: readonly string[]): Lang {
+  for (const raw of preferred) {
+    if (typeof raw !== 'string' || !raw.trim()) continue
+    const tag = normalize(raw)
+    const exact = LANG_CODES.find((c) => normalize(c) === tag)
+    if (exact) return exact
+    const same = LANG_CODES.find((c) => baseOf(normalize(c)) === baseOf(tag))
+    if (same) return same
+  }
+  return 'en'
+}
 
-export function resolveLang(pref: 'auto' | Lang, navigatorLang: string): Lang {
-  if (pref !== 'auto') return pref
-  return navigatorLang.toLowerCase().startsWith('tr') ? 'tr' : 'en'
+export function resolveLang(pref: 'auto' | Lang, navigatorLangs: readonly string[]): Lang {
+  return pref !== 'auto' ? pref : matchLang(navigatorLangs)
 }

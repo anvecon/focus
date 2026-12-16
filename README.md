@@ -9,7 +9,7 @@ A small focus timer (work / short break / long break cycles) that lives in the W
 - Mini mode: a small always-on-top window
 - Optional start with Windows (starts hidden in the tray)
 - Daily totals stored only on this computer
-- Turkish and English UI; Mica backdrop on Windows 11
+- 14 UI languages (Turkish, English, Russian, Ukrainian, Azerbaijani, Kazakh, Uzbek, German, French, Spanish, Italian, Portuguese (Brazil), Simplified Chinese, Japanese); Mica backdrop on Windows 11
 
 ## Keep the timer next to the clock
 
