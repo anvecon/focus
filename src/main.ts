@@ -3,7 +3,6 @@ import { listen } from '@tauri-apps/api/event'
 import { getCurrentWindow, Effect } from '@tauri-apps/api/window'
 import { LogicalSize } from '@tauri-apps/api/dpi'
 import { load, type Store } from '@tauri-apps/plugin-store'
-import { disable, enable, isEnabled } from '@tauri-apps/plugin-autostart'
 import { PRODUCT_NAME } from './brand.ts'
 import { fill, formatMs } from './format.ts'
 import { dicts, LANGUAGES, resolveLang, type Dict, type Key } from './i18n.ts'
@@ -226,8 +225,7 @@ function wire(): void {
   $('view-settings').addEventListener('change', async (e) => {
     const target = e.target as HTMLInputElement
     if (target.id === 'set-autostart') {
-      await (target.checked ? enable() : disable())
-      target.checked = await isEnabled()
+      target.checked = await invoke<boolean>('set_autostart', { enable: target.checked })
       return
     }
     await applySettings(readSettingsForm(), true)
@@ -256,7 +254,7 @@ async function main(): Promise<void> {
   applyTexts()
   await sendTexts()
   render(await invoke<Snapshot>('set_config', { config: toTimerConfig(settings) }))
-  $<HTMLInputElement>('set-autostart').checked = await isEnabled().catch(() => false)
+  $<HTMLInputElement>('set-autostart').checked = await invoke<boolean>('get_autostart').catch(() => false)
   $('tray-hint').hidden = (await store.get('trayHintDismissed')) === true
 
   await listen<Snapshot>('timer:state', (e) => render(e.payload))

@@ -1,3 +1,4 @@
+mod packaged;
 mod timer;
 mod tray_badge;
 
@@ -179,8 +180,16 @@ fn notify_completed<R: Runtime>(app: &AppHandle<R>, done: &Completed) {
         Phase::Focus => (texts.focus_done_title, texts.focus_done_body),
         _ => (texts.break_done_title, texts.break_done_body),
     };
-    let _ = app.notification().builder().title(title).body(body).show();
+    notify(app, &title, &body);
     let _ = app.emit("timer:completed", done);
+}
+
+/// Windows toast: under the package identity in the Store build, else the plugin.
+fn notify<R: Runtime>(app: &AppHandle<R>, title: &str, body: &str) {
+    if packaged::is_packaged() && packaged::toast(title, body) {
+        return;
+    }
+    let _ = app.notification().builder().title(title).body(body).show();
 }
 
 /// The first time the window goes to the tray, say that the app is still running.
@@ -191,7 +200,7 @@ fn first_hide_tip<R: Runtime>(app: &AppHandle<R>) {
         return;
     }
     let t = app.state::<AppState>().texts.lock().unwrap().clone();
-    let _ = app.notification().builder().title(t.hidden_title).body(t.hidden_body).show();
+    notify(app, &t.hidden_title, &t.hidden_body);
     store.set("hiddenTipShown", true);
     let _ = store.save();
 }
@@ -231,6 +240,38 @@ fn open_tray_settings() -> Result<(), String> {
         .spawn()
         .map_err(|e| e.to_string())?;
     Ok(())
+}
+
+/// Start with Windows. The Store package uses its StartupTask; the plain build
+/// uses the autostart plugin (Run key with --hidden).
+#[tauri::command]
+fn get_autostart(app: AppHandle) -> bool {
+    use tauri_plugin_autostart::ManagerExt;
+    if packaged::is_packaged() {
+        packaged::startup_enabled()
+    } else {
+        app.autolaunch().is_enabled().unwrap_or(false)
+    }
+}
+
+#[tauri::command]
+fn set_autostart(app: AppHandle, enable: bool) -> bool {
+    use tauri_plugin_autostart::ManagerExt;
+    if packaged::is_packaged() {
+        match packaged::set_startup(enable) {
+            Ok(on) => on,
+            Err(()) => {
+                // Turned off by the user in Settings: only they can turn it back on.
+                #[cfg(windows)]
+                let _ = std::process::Command::new("explorer.exe").arg("ms-settings:startupapps").spawn();
+                false
+            }
+        }
+    } else {
+        let al = app.autolaunch();
+        let _ = if enable { al.enable() } else { al.disable() };
+        al.is_enabled().unwrap_or(false)
+    }
 }
 
 #[tauri::command]
@@ -363,7 +404,8 @@ pub fn run() {
             }
             tray.build(app)?;
 
-            if !std::env::args().any(|a| a == HIDDEN_ARG) {
+            let at_login = std::env::args().any(|a| a == HIDDEN_ARG) || packaged::launched_at_startup();
+            if !at_login {
                 show_main(app.handle());
             }
             spawn_ticker(app.handle().clone());
@@ -378,7 +420,7 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
-            get_state, toggle, reset, skip, set_phase, set_config, set_texts, open_tray_settings
+            get_state, toggle, reset, skip, set_phase, set_config, set_texts, open_tray_settings, get_autostart, set_autostart
         ])
         .run(tauri::generate_context!())
         .expect("error while running Anvecon Focus");
