@@ -15,6 +15,7 @@
     "app:test": "tauri build --debug --no-bundle --config src-tauri/tauri.test.conf.json",
     "dist:win": "tauri build",
     "dist:store": "node scripts/dist-store.mjs",
+    "store:screenshots": "npm run build && node scripts/screenshots/shots.mjs",
     "store:assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/store-assets.ps1"
   },
   "dependencies": {

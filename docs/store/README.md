@@ -1,6 +1,19 @@
 # Microsoft Store listing notes
 
-Drafts for the Store listing live here (`listing-<code>.md`, one per package language). Package identity: `store/store-identity.json` (Store ID 9NZZG6MWSBS9).
+Drafts for the Store listing live here, one per package language. Package identity:
+`store/store-identity.json` (Store ID 9NZZG6MWSBS9).
+
+| File | What |
+|---|---|
+| `listing-en.md` | Master listing (English), with the Additional information block (website, support, privacy URL, license) |
+| `listing-tr.md` | Turkish, written by hand |
+| `listing-<code>.md` (12) | ru, uk, az, kk, uz, de, fr, es, it, pt-BR, zh-CN, ja: machine-assisted, native review welcome (especially az, kk, uz and the Windows Settings path in the Tip paragraph) |
+| `screenshots/en/`, `screenshots/tr/` | 1920 × 1080 Store screenshots; every listing except tr reuses the English set. Regenerate with `npm run store:screenshots` (built UI in headless Edge with a stand-in for the Tauri runtime, `scripts/screenshots/`) |
+| `tools/validate.py` | Checks every listing against Partner Center limits and the no-"Pomodoro" rule |
+| `../../PRIVACY.md` | Privacy policy; its public URL goes into the listing |
+
+Open before submitting: the website and privacy policy URLs (`TODO` in `listing-en.md`) need the
+repository or page to be public first.
 
 ## Lines every listing must carry
 
