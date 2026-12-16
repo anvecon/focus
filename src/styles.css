@@ -238,4 +238,42 @@ input[type='number']:focus, select:focus { outline: 2px solid var(--accent); out
 #btn-expand { display: none; }
 .app.mini #btn-expand { display: grid; }
 
+/* ---------- tray setting dialog ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.32);
+  z-index: 10;
+}
+.modal {
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 18px 18px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.modal h1 { font-size: 15px; margin: 0 0 4px; }
+.pv-row { display: flex; flex-direction: column; gap: 2px; }
+.pv-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.pv { width: 100%; height: auto; display: block; }
+.pv-bar { fill: var(--track); }
+.pv-ico { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pv-text { fill: var(--muted); font-family: inherit; }
+.pv-flyout { fill: var(--bg); stroke: var(--line); }
+.pv-other { fill: var(--track); }
+.pv-badge { fill: var(--focus); }
+.pv-badge-text { fill: #fff; font-weight: 700; font-family: inherit; }
+.pv-ring { fill: none; stroke: var(--focus); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.steps { margin: 4px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.5; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.primary.small { min-width: 0; height: 34px; font-size: 13px; padding: 0 14px; }
+
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

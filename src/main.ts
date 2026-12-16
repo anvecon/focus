@@ -150,6 +150,12 @@ function showView(name: 'timer' | 'settings'): void {
   if (name === 'settings') fillSettingsForm()
 }
 
+/** How to keep the tray badge next to the clock: before/after preview and steps. */
+function showTrayModal(open: boolean): void {
+  $('tray-modal').hidden = !open
+  if (open) $('btn-modal-open').focus()
+}
+
 /** One-time tip on first launch: where to keep the tray icon visible. */
 async function dismissTrayHint(): Promise<void> {
   $('tray-hint').hidden = true
@@ -207,12 +213,19 @@ function wire(): void {
   for (const chip of document.querySelectorAll<HTMLElement>('.chip')) {
     chip.onclick = async () => render(await invoke<Snapshot>('set_phase', { phase: chip.dataset.phase }))
   }
-  const openTraySettings = () => void invoke('open_tray_settings')
-  $('btn-tray-settings').onclick = openTraySettings
+  $('btn-tray-settings').onclick = () => showTrayModal(true)
   $('btn-hint-open').onclick = () => {
-    openTraySettings()
+    showTrayModal(true)
     void dismissTrayHint()
   }
+  $('btn-modal-close').onclick = () => showTrayModal(false)
+  $('btn-modal-open').onclick = () => {
+    void invoke('open_tray_settings')
+    showTrayModal(false)
+  }
+  $('tray-modal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) showTrayModal(false)
+  })
   $('btn-hint-close').onclick = () => void dismissTrayHint()
   $('btn-settings').onclick = () => showView('settings')
   $('btn-back').onclick = () => showView('timer')
@@ -238,7 +251,8 @@ function wire(): void {
       e.preventDefault()
       $('btn-toggle').click()
     } else if (e.key === 'Escape') {
-      if (mini) void setMini(false)
+      if (!$('tray-modal').hidden) showTrayModal(false)
+      else if (mini) void setMini(false)
       else showView('timer')
     }
   })

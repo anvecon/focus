@@ -84,7 +84,7 @@
         <div class="setting-block">
           <strong data-i18n="trayAlwaysTitle"></strong>
           <p data-i18n="trayAlwaysBody"></p>
-          <button class="pill" id="btn-tray-settings" data-i18n="openTraySettings"></button>
+          <button class="pill" id="btn-tray-settings" data-i18n="trayHowTo"></button>
         </div>
 
         <h2 data-i18n="language"></h2>
@@ -92,6 +92,23 @@
 
         <p class="hint" data-i18n="shortcutHint"></p>
       </section>
+
+      <div class="modal-backdrop" id="tray-modal" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tray-modal-title">
+          <h1 id="tray-modal-title" data-i18n="trayAlwaysTitle"></h1>
+          <div class="pv-row"><span class="pv-label" data-i18n="trayBefore"></span><svg class="pv" viewBox="0 0 260 70" aria-hidden="true"><rect x="0" y="38" width="260" height="32" rx="6" class="pv-bar"/><path d="M150 58l5-5 5 5" class="pv-ico"/><rect x="172" y="49" width="14" height="10" rx="2" class="pv-ico"/><path d="M196 51v6M200 49v10M204 52v4" class="pv-ico"/><text x="236" y="58" text-anchor="middle" font-size="10" class="pv-text">11:26</text><rect x="128" y="2" width="54" height="30" rx="6" class="pv-flyout"/><rect x="135" y="9" width="16" height="16" rx="4" class="pv-badge"/><text x="143" y="20.52" text-anchor="middle" font-size="9.92" class="pv-badge-text">24</text><rect x="157" y="11" width="12" height="12" rx="3" class="pv-other"/></svg></div>
+          <div class="pv-row"><span class="pv-label" data-i18n="trayAfter"></span><svg class="pv" viewBox="0 36 260 34" aria-hidden="true"><rect x="0" y="38" width="260" height="32" rx="6" class="pv-bar"/><path d="M150 58l5-5 5 5" class="pv-ico"/><rect x="172" y="49" width="14" height="10" rx="2" class="pv-ico"/><path d="M196 51v6M200 49v10M204 52v4" class="pv-ico"/><text x="236" y="58" text-anchor="middle" font-size="10" class="pv-text">11:26</text><rect x="117" y="42" width="24" height="24" rx="6" class="pv-ring"/><rect x="121" y="46" width="16" height="16" rx="4" class="pv-badge"/><text x="129" y="57.52" text-anchor="middle" font-size="9.92" class="pv-badge-text">24</text></svg></div>
+          <ol class="steps">
+            <li data-i18n="trayStep1"></li>
+            <li data-i18n="trayStep2"></li>
+            <li data-i18n="trayStep3"></li>
+          </ol>
+          <div class="modal-actions">
+            <button class="pill" id="btn-modal-close" data-i18n="close"></button>
+            <button class="primary small" id="btn-modal-open" data-i18n="openTraySettings"></button>
+          </div>
+        </div>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
