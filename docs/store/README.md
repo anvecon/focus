@@ -9,6 +9,7 @@ Drafts for the Store listing live here, one per package language. Package identi
 | `listing-tr.md` | Turkish, written by hand |
 | `listing-<code>.md` (12) | ru, uk, az, kk, uz, de, fr, es, it, pt-BR, zh-CN, ja: machine-assisted, native review welcome (especially az, kk, uz and the Windows Settings path in the Tip paragraph) |
 | `screenshots/en/`, `screenshots/tr/` | 1920 × 1080 Store screenshots; every listing except tr reuses the English set. Regenerate with `npm run store:screenshots` (built UI in headless Edge with a stand-in for the Tauri runtime, `scripts/screenshots/`) |
+| `tools/build.py` | Fills a Partner Center listing export from the listing files for Store listings > Import listings. Cells need CRLF line breaks; screenshots are reused by their Partner Center URLs (upload once by hand in en-us, export, then build). The import does not reorder screenshots that already exist |
 | `tools/validate.py` | Checks every listing against Partner Center limits and the no-"Pomodoro" rule |
 | `../../PRIVACY.md` | Privacy policy; its public URL goes into the listing |
 
