@@ -28,7 +28,8 @@ console.log(`Anvecon Focus ${version} for ${identity.identityName}`)
 
 run(process.execPath, [join(root, 'node_modules/@tauri-apps/cli/tauri.js'), 'build', '--no-bundle'])
 
-const stage = join(root, 'src-tauri/target/store/pkg')
+// FOCUS_STORE_STAGE: stage elsewhere, e.g. while a locally registered copy runs from the default folder.
+const stage = process.env.FOCUS_STORE_STAGE ? resolve(process.env.FOCUS_STORE_STAGE) : join(root, 'src-tauri/target/store/pkg')
 rmSync(stage, { recursive: true, force: true })
 mkdirSync(join(stage, 'assets'), { recursive: true })
 cpSync(join(root, 'src-tauri/target/release', EXE), join(stage, EXE))
