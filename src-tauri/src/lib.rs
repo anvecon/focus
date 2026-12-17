@@ -6,7 +6,7 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use serde::Deserialize;
-use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
+use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::image::Image;
 use tauri::window::{ProgressBarState, ProgressBarStatus};
@@ -35,6 +35,7 @@ struct Texts {
     break_done_body: String,
     tray_show: String,
     tray_toggle: String,
+    tray_bg_sound: String,
     tray_quit: String,
     hidden_title: String,
     hidden_body: String,
@@ -53,6 +54,7 @@ impl Default for Texts {
             break_done_body: "Time to focus.".into(),
             tray_show: "Show".into(),
             tray_toggle: "Start / Pause".into(),
+            tray_bg_sound: "Background sound".into(),
             tray_quit: "Quit".into(),
             hidden_title: "Anvecon Focus is still running".into(),
             hidden_body: "The timer keeps going in the tray. Click the icon next to the clock to open it; right-click > Quit to close.".into(),
@@ -73,6 +75,8 @@ struct AppState {
     texts: Mutex<Texts>,
     painter: Painter,
     shown: Mutex<Shown>,
+    /// Background sound on (the web UI plays it; the tray shows a check mark).
+    bg_sound: Mutex<bool>,
     epoch: Instant,
 }
 
@@ -222,12 +226,25 @@ fn with_timer<R: Runtime>(app: &AppHandle<R>, f: impl FnOnce(&mut Timer, u64)) -
     publish(app)
 }
 
-fn build_tray_menu<R: Runtime>(app: &AppHandle<R>, t: &Texts) -> tauri::Result<Menu<R>> {
+fn build_tray_menu<R: Runtime>(app: &AppHandle<R>, t: &Texts, bg_sound: bool) -> tauri::Result<Menu<R>> {
     let show = MenuItem::with_id(app, "show", &t.tray_show, true, None::<&str>)?;
     let toggle = MenuItem::with_id(app, "toggle", &t.tray_toggle, true, None::<&str>)?;
+    let sound = CheckMenuItem::with_id(app, "bg_sound", &t.tray_bg_sound, true, bg_sound, None::<&str>)?;
     let sep = PredefinedMenuItem::separator(app)?;
     let quit = MenuItem::with_id(app, "quit", &t.tray_quit, true, None::<&str>)?;
-    Menu::with_items(app, &[&show, &toggle, &sep, &quit])
+    Menu::with_items(app, &[&show, &toggle, &sound, &sep, &quit])
+}
+
+/// Rebuild the tray menu after the texts or the background sound switch change.
+fn refresh_tray_menu<R: Runtime>(app: &AppHandle<R>) -> Result<(), String> {
+    let state = app.state::<AppState>();
+    let texts = state.texts.lock().unwrap().clone();
+    let bg_sound = *state.bg_sound.lock().unwrap();
+    if let Some(tray) = app.tray_by_id(TRAY_ID) {
+        let menu = build_tray_menu(app, &texts, bg_sound).map_err(|e| e.to_string())?;
+        tray.set_menu(Some(menu)).map_err(|e| e.to_string())?;
+    }
+    Ok(())
 }
 
 /// Opens Windows Settings > Personalization > Taskbar, where the user can keep
@@ -306,13 +323,17 @@ fn set_config(app: AppHandle, config: Config) -> Snapshot {
 
 #[tauri::command]
 fn set_texts(app: AppHandle, state: State<'_, AppState>, texts: Texts) -> Result<(), String> {
-    *state.texts.lock().unwrap() = texts.clone();
-    if let Some(tray) = app.tray_by_id(TRAY_ID) {
-        let menu = build_tray_menu(&app, &texts).map_err(|e| e.to_string())?;
-        tray.set_menu(Some(menu)).map_err(|e| e.to_string())?;
-    }
+    *state.texts.lock().unwrap() = texts;
+    refresh_tray_menu(&app)?;
     publish(&app);
     Ok(())
+}
+
+/// The web UI tells the tray whether the background sound is on.
+#[tauri::command]
+fn set_bg_sound(app: AppHandle, state: State<'_, AppState>, on: bool) -> Result<(), String> {
+    *state.bg_sound.lock().unwrap() = on;
+    refresh_tray_menu(&app)
 }
 
 /// The ticker pushes state once a second while running, and always right after
@@ -365,6 +386,7 @@ pub fn run() {
             texts: Mutex::new(Texts::default()),
             painter: Painter::load(),
             shown: Mutex::new(Shown::default()),
+            bg_sound: Mutex::new(false),
             epoch: Instant::now(),
         })
         .setup(|app| {
@@ -383,7 +405,7 @@ pub fn run() {
             let _ = app.global_shortcut().register(toggle_key);
 
             let texts = Texts::default();
-            let menu = build_tray_menu(app.handle(), &texts)?;
+            let menu = build_tray_menu(app.handle(), &texts, false)?;
             let mut tray = TrayIconBuilder::with_id(TRAY_ID)
                 .tooltip(PRODUCT_NAME)
                 .menu(&menu)
@@ -392,6 +414,10 @@ pub fn run() {
                     "show" => show_main(app),
                     "toggle" => {
                         with_timer(app, |t, now| t.toggle(now));
+                    }
+                    // The web UI owns the setting and plays the sound; it answers with set_bg_sound.
+                    "bg_sound" => {
+                        let _ = app.emit("tray:bg-sound", ());
                     }
                     "quit" => app.exit(0),
                     _ => {}
@@ -427,7 +453,7 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
-            get_state, toggle, reset, skip, set_phase, set_config, set_texts, open_tray_settings, get_autostart, set_autostart
+            get_state, toggle, reset, skip, set_phase, set_config, set_texts, set_bg_sound, open_tray_settings, get_autostart, set_autostart
         ])
         .run(tauri::generate_context!())
         .expect("error while running Anvecon Focus");

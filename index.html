@@ -80,6 +80,12 @@
         <label class="switch"><input type="checkbox" id="set-autoStartFocus" /><span data-i18n="autoStartFocus"></span></label>
         <label class="switch"><input type="checkbox" id="set-sound" /><span data-i18n="sound"></span></label>
         <label class="switch"><input type="checkbox" id="set-autostart" /><span data-i18n="launchAtLogin"></span></label>
+        <div class="bg-row">
+          <span class="bg-icon" id="bg-icon"></span>
+          <select id="set-bgSound" data-i18n-title="bgSound"></select>
+          <input type="range" min="0" max="100" step="1" id="set-bgVolume" data-i18n-title="bgVolume" />
+        </div>
+        <label class="switch"><input type="checkbox" id="set-bgDuringBreaks" /><span data-i18n="bgDuringBreaks"></span></label>
         <div class="setting-row" data-i18n-title="trayAlwaysTitle">
           <svg class="pv pv-small" viewBox="100 36 160 34" aria-hidden="true"><rect x="0" y="38" width="260" height="32" rx="6" class="pv-bar"/><path d="M150 58l5-5 5 5" class="pv-ico"/><rect x="172" y="49" width="14" height="10" rx="2" class="pv-ico"/><path d="M196 51v6M200 49v10M204 52v4" class="pv-ico"/><text x="236" y="58" text-anchor="middle" font-size="10" class="pv-text">11:26</text><rect x="117" y="42" width="24" height="24" rx="6" class="pv-ring"/><rect x="121" y="46" width="16" height="16" rx="4" class="pv-badge"/><text x="129" y="57.52" text-anchor="middle" font-size="9.92" class="pv-badge-text">24</text></svg>
           <button class="pill" id="btn-tray-settings" data-i18n="trayHowTo"></button>

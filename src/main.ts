@@ -7,8 +7,10 @@ import { PRODUCT_NAME } from './brand.ts'
 import { fill, formatMs } from './format.ts'
 import { dicts, LANGUAGES, resolveLang, type Dict, type Key } from './i18n.ts'
 import { icons } from './icons.ts'
-import { DEFAULTS, sanitize, toTimerConfig, type Settings } from './settings.ts'
-import { chime } from './sound.ts'
+import { DEFAULTS, sanitize, toggleBgSound, toTimerConfig, type Settings } from './settings.ts'
+import { chime } from './sound/chime.ts'
+import { MUSIC_IDS, NOISE_IDS, soundFor, type SoundId } from './sound/ids.ts'
+import * as player from './sound/player.ts'
 import { recordFocus, today, type Stats } from './stats.ts'
 
 type Phase = 'focus' | 'shortBreak' | 'longBreak'
@@ -60,12 +62,37 @@ function applyTexts(): void {
   sel.append(new Option(t.langAuto, 'auto'))
   for (const l of LANGUAGES) sel.append(new Option(l.nativeName, l.code))
   sel.value = settings.lang
+  fillSoundSelect()
   renderToday()
   if (snap) render(snap)
 }
 
+const SOUND_KEYS: Record<SoundId, Key> = {
+  white: 'sndWhite', pink: 'sndPink', brown: 'sndBrown', rain: 'sndRain', waves: 'sndWaves', fan: 'sndFan',
+  ambient: 'sndAmbient', piano: 'sndPiano', lofi: 'sndLofi', musicBox: 'sndMusicBox',
+}
+
+function fillSoundSelect(): void {
+  const sel = $<HTMLSelectElement>('set-bgSound')
+  sel.innerHTML = ''
+  sel.append(new Option(t.bgOff, 'off'))
+  for (const [label, ids] of [[t.bgNoise, NOISE_IDS], [t.bgMusic, MUSIC_IDS]] as const) {
+    const group = document.createElement('optgroup')
+    group.label = label
+    for (const id of ids) group.append(new Option(t[SOUND_KEYS[id]], id))
+    sel.append(group)
+  }
+  sel.value = settings.bgSound
+}
+
+/** Background sound follows the timer: audible only while a focus (or, if chosen, a break) runs. */
+function updateSound(): void {
+  player.play(soundFor(snap, settings))
+}
+
 function render(s: Snapshot): void {
   snap = s
+  updateSound()
   const app = $('app')
   app.dataset.phase = s.phase
   app.classList.toggle('running', s.running)
@@ -105,13 +132,17 @@ async function sendTexts(): Promise<void> {
     'focus', 'shortBreak', 'longBreak', 'paused', 'focusDoneTitle', 'focusDoneBody',
     'breakDoneTitle', 'breakDoneBody', 'trayShow', 'trayToggle', 'trayQuit', 'hiddenTitle', 'hiddenBody',
   ] as const
-  await invoke('set_texts', { texts: Object.fromEntries(keys.map((k) => [k, t[k]])) })
+  const texts = { ...Object.fromEntries(keys.map((k) => [k, t[k]])), trayBgSound: t.bgSound }
+  await invoke('set_texts', { texts })
 }
 
 async function applySettings(next: Settings, persist: boolean): Promise<void> {
   const langChanged = next.lang !== settings.lang || t !== dicts[resolveLang(next.lang, navigator.languages)]
+  const bgChanged = (next.bgSound === 'off') !== (settings.bgSound === 'off')
   settings = next
   t = dicts[resolveLang(settings.lang, navigator.languages)]
+  player.setVolume(settings.bgVolume)
+  if (bgChanged) await invoke('set_bg_sound', { on: settings.bgSound !== 'off' })
   render(await invoke<Snapshot>('set_config', { config: toTimerConfig(settings) }))
   if (langChanged) {
     applyTexts()
@@ -127,6 +158,9 @@ function fillSettingsForm(): void {
   for (const k of ['focusMin', 'shortMin', 'longMin', 'longEvery'] as const) $<HTMLInputElement>(`set-${k}`).value = String(settings[k])
   for (const k of ['autoStartBreaks', 'autoStartFocus', 'sound'] as const) $<HTMLInputElement>(`set-${k}`).checked = settings[k]
   $<HTMLSelectElement>('set-lang').value = settings.lang
+  $<HTMLSelectElement>('set-bgSound').value = settings.bgSound
+  $<HTMLInputElement>('set-bgVolume').value = String(settings.bgVolume)
+  $<HTMLInputElement>('set-bgDuringBreaks').checked = settings.bgDuringBreaks
 }
 
 function readSettingsForm(): Settings {
@@ -141,6 +175,10 @@ function readSettingsForm(): Settings {
     autoStartFocus: chk('autoStartFocus'),
     sound: chk('sound'),
     lang: $<HTMLSelectElement>('set-lang').value,
+    bgSound: $<HTMLSelectElement>('set-bgSound').value,
+    bgLast: settings.bgLast,
+    bgVolume: num('bgVolume'),
+    bgDuringBreaks: chk('bgDuringBreaks'),
   })
 }
 
@@ -201,6 +239,7 @@ function wire(): void {
   $('btn-skip').innerHTML = icons.skip
   $('btn-settings').innerHTML = icons.settings
   $('btn-back').innerHTML = icons.back
+  $('bg-icon').innerHTML = icons.speaker
   $('btn-mini').innerHTML = icons.mini
   $('btn-min').innerHTML = icons.minimize
   $('btn-close').innerHTML = icons.close
@@ -244,6 +283,8 @@ function wire(): void {
     await applySettings(readSettingsForm(), true)
     fillSettingsForm()
   })
+  // Live volume while the slider moves; 'change' above saves it on release.
+  $('set-bgVolume').addEventListener('input', (e) => player.setVolume(Number((e.target as HTMLInputElement).value)))
 
   document.addEventListener('keydown', (e) => {
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
@@ -267,11 +308,18 @@ async function main(): Promise<void> {
   t = dicts[resolveLang(settings.lang, navigator.languages)]
   applyTexts()
   await sendTexts()
+  player.setVolume(settings.bgVolume)
+  await invoke('set_bg_sound', { on: settings.bgSound !== 'off' })
   render(await invoke<Snapshot>('set_config', { config: toTimerConfig(settings) }))
   $<HTMLInputElement>('set-autostart').checked = await invoke<boolean>('get_autostart').catch(() => false)
   $('tray-hint').hidden = (await store.get('trayHintDismissed')) === true
 
   await listen<Snapshot>('timer:state', (e) => render(e.payload))
+  // Tray menu: background sound on/off (back on with the last sound chosen).
+  await listen('tray:bg-sound', async () => {
+    await applySettings(toggleBgSound(settings), true)
+    fillSettingsForm()
+  })
   await listen<Completed>('timer:completed', async (e) => {
     // The next phase may wait stopped; show it right away.
     render(await invoke<Snapshot>('get_state'))

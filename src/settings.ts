@@ -1,4 +1,5 @@
 import { isLang, type Lang } from './i18n.ts'
+import { isSoundId, type SoundId } from './sound/ids.ts'
 
 export interface Settings {
   focusMin: number
@@ -9,6 +10,13 @@ export interface Settings {
   autoStartFocus: boolean
   sound: boolean
   lang: 'auto' | Lang
+  /** Background sound during focus, or 'off'. */
+  bgSound: 'off' | SoundId
+  /** The last sound chosen, so the tray switch can turn it back on. */
+  bgLast: SoundId
+  /** 0-100 */
+  bgVolume: number
+  bgDuringBreaks: boolean
 }
 
 export const DEFAULTS: Settings = {
@@ -20,6 +28,10 @@ export const DEFAULTS: Settings = {
   autoStartFocus: false,
   sound: true,
   lang: 'auto',
+  bgSound: 'off',
+  bgLast: 'rain',
+  bgVolume: 40,
+  bgDuringBreaks: false,
 }
 
 /** Shape sent to the native `set_config` command. */
@@ -54,7 +66,16 @@ export function sanitize(raw: unknown): Settings {
     autoStartFocus: bool(r.autoStartFocus, DEFAULTS.autoStartFocus),
     sound: bool(r.sound, DEFAULTS.sound),
     lang: isLang(r.lang) ? r.lang : 'auto',
+    bgSound: isSoundId(r.bgSound) ? r.bgSound : 'off',
+    bgLast: isSoundId(r.bgSound) ? r.bgSound : isSoundId(r.bgLast) ? r.bgLast : DEFAULTS.bgLast,
+    bgVolume: int(r.bgVolume, 0, 100, DEFAULTS.bgVolume),
+    bgDuringBreaks: bool(r.bgDuringBreaks, DEFAULTS.bgDuringBreaks),
   }
+}
+
+/** The tray switch: turn the background sound off, or back on with the last one chosen. */
+export function toggleBgSound(s: Settings): Settings {
+  return { ...s, bgSound: s.bgSound === 'off' ? s.bgLast : 'off' }
 }
 
 export function toTimerConfig(s: Settings): TimerConfig {

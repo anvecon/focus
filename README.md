@@ -5,6 +5,7 @@ A small focus timer (work / short break / long break cycles) that lives in the W
 - Ring timer with focus, short break and long break phases; durations and the long-break interval are configurable
 - Keeps running in the tray when the window is closed; the tray tooltip shows the time left
 - Windows notification and a short chime when a phase ends
+- Optional background sound during focus to mask distractions: white, pink or brown noise, rain, waves, fan, or calm generative music without lyrics (ambient, piano, lo-fi, music box). Generated on this computer; no sound files, no internet. Switch it on or off from the tray menu
 - Global shortcut **Ctrl+Alt+P** to start or pause
 - Mini mode: a small always-on-top window
 - Optional start with Windows (starts hidden in the tray)

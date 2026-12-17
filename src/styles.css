@@ -192,12 +192,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .app.mini .hint-bar { display: none; }
 
 /* ---------- settings ---------- */
-#view-settings { align-items: stretch; overflow-y: auto; gap: 6px; padding-top: 8px; scrollbar-width: thin; scrollbar-color: var(--track) transparent; }
+#view-settings { align-items: stretch; overflow-y: auto; gap: 5px; padding-top: 8px; scrollbar-width: thin; scrollbar-color: var(--track) transparent; }
 /* A scrolling flex column would otherwise squeeze rows and clip the back button. */
 #view-settings > * { flex-shrink: 0; }
 .settings-head { display: flex; align-items: center; gap: 10px; }
 .settings-head h1 { font-size: 18px; margin: 0; }
-h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 10px 0 2px; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 8px 0 2px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .grid3 label { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 12px; color: var(--muted); }
 input[type='number'], select {
@@ -212,10 +212,14 @@ input[type='number'], select {
 input[type='number']:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .inline { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .inline input { width: 64px; }
-.switch { display: flex; align-items: center; gap: 10px; padding: 2px 0; font-size: 13px; cursor: pointer; }
+.switch { display: flex; align-items: center; gap: 10px; padding: 1px 0; font-size: 13px; cursor: pointer; }
 .switch input { width: 16px; height: 16px; accent-color: var(--accent); }
 .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0; font-size: 13px; }
 .setting-row .pill { flex: none; }
+.bg-row { display: flex; align-items: center; gap: 10px; padding-top: 2px; }
+.bg-icon { display: grid; place-items: center; color: var(--muted); flex: none; }
+.bg-row select { flex: 1 1 auto; min-width: 0; padding: 5px 8px; font-size: 12.5px; }
+.bg-row input[type='range'] { flex: 0 0 96px; width: 96px; accent-color: var(--accent); }
 .pv-small { width: auto; height: 36px; flex: 0 1 auto; min-width: 0; }
 .settings-head h1 { flex: 1; }
 .lang-select { width: auto; max-width: 150px; padding: 5px 8px; font-size: 12.5px; }

@@ -53,6 +53,22 @@ export const tr = {
   trayShow: 'Göster',
   trayToggle: 'Başlat / Duraklat',
   trayQuit: 'Çık',
+  bgSound: 'Arka plan sesi',
+  bgOff: 'Arka plan sesi yok',
+  bgVolume: 'Ses düzeyi',
+  bgDuringBreaks: 'Molada da çal',
+  bgNoise: 'Gürültü ve doğa',
+  bgMusic: 'Müzik (sözsüz)',
+  sndWhite: 'Beyaz gürültü',
+  sndPink: 'Pembe gürültü',
+  sndBrown: 'Kahverengi gürültü',
+  sndRain: 'Yağmur',
+  sndWaves: 'Dalgalar',
+  sndFan: 'Vantilatör',
+  sndAmbient: 'Ambiyans',
+  sndPiano: 'Sakin piyano',
+  sndLofi: 'Lo-fi',
+  sndMusicBox: 'Müzik kutusu',
 }
 
 export type Dict = typeof tr
