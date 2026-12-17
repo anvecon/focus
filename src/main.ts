@@ -273,6 +273,8 @@ async function main(): Promise<void> {
 
   await listen<Snapshot>('timer:state', (e) => render(e.payload))
   await listen<Completed>('timer:completed', async (e) => {
+    // The next phase may wait stopped; show it right away.
+    render(await invoke<Snapshot>('get_state'))
     if (e.payload.phase === 'focus') {
       stats = recordFocus(stats, new Date(), Math.round(e.payload.durationMs / 60_000))
       renderToday()

@@ -315,6 +315,13 @@ fn set_texts(app: AppHandle, state: State<'_, AppState>, texts: Texts) -> Result
     Ok(())
 }
 
+/// The ticker pushes state once a second while running, and always right after
+/// a phase ends: the next phase may wait stopped, and without this push the UI
+/// and tray would keep showing the last second of the finished phase.
+fn should_publish(completed: bool, running: bool, sec: u64, last_sec: u64) -> bool {
+    completed || (running && sec != last_sec)
+}
+
 /// Background ticker: drives deadlines even while the window is hidden and
 /// the web view is throttled.
 fn spawn_ticker<R: Runtime>(app: AppHandle<R>) {
@@ -329,12 +336,12 @@ fn spawn_ticker<R: Runtime>(app: AppHandle<R>) {
                 let done = timer.tick(now);
                 (done, timer.snapshot(now))
             };
+            let completed = done.is_some();
             if let Some(done) = done {
                 notify_completed(&app, &done);
-                last_sec = u64::MAX;
             }
             let sec = snap.remaining_ms.div_ceil(1000);
-            if snap.running && sec != last_sec {
+            if should_publish(completed, snap.running, sec, last_sec) {
                 last_sec = sec;
                 publish(&app);
             }
@@ -424,4 +431,22 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running Anvecon Focus");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::should_publish;
+
+    #[test]
+    fn publishes_when_a_phase_ends_into_a_stopped_phase() {
+        // Break ended, focus waits stopped: must still publish once.
+        assert!(should_publish(true, false, 1500, 1));
+    }
+
+    #[test]
+    fn publishes_each_new_second_while_running_only() {
+        assert!(should_publish(false, true, 59, 60));
+        assert!(!should_publish(false, true, 59, 59));
+        assert!(!should_publish(false, false, 59, 60));
+    }
 }
