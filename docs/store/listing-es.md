@@ -54,7 +54,7 @@ tareas > Otros iconos de la bandeja del sistema; la aplicación te abre esa pág
 
 ## What's new in this version (max 1,500 characters)
 
-Primera versión.
+Versión 0.2.0: un sonido de fondo opcional durante el enfoque para tapar las distracciones. Elige ruido blanco, rosa o marrón, lluvia, olas o un ventilador, o música tranquila sin letra: ambiental, piano tranquilo, lo-fi o caja de música. Los sonidos se generan en tu equipo; no hay archivos de audio y sigue sin haber conexión a internet. Elige el sonido y su volumen en Configuración, o actívalo y desactívalo desde el menú de la bandeja. Se desvanece al pausar y durante los descansos, salvo que elijas que siga sonando en ellos.
 
 ## Product features (up to 20, max 200 characters each)
 
@@ -65,13 +65,14 @@ Primera versión.
 5. Atajo global Ctrl+Alt+P para iniciar o pausar desde cualquier aplicación
 6. Los descansos pueden empezar solos; el enfoque te espera
 7. Notificación de Windows y un breve sonido al terminar cada fase
-8. Sigue funcionando en la bandeja con la ventana cerrada
-9. Inicio opcional con Windows, en la bandeja
-10. Sesiones y minutos de enfoque de hoy
-11. Tema claro y oscuro, según Windows
-12. Interfaz en 14 idiomas
-13. Sin cuenta, sin anuncios, sin telemetría, sin conexión a Internet
-14. Gratis
+8. Sonido de fondo opcional durante el enfoque: ruido, lluvia, olas, ventilador o música tranquila sin letra, generado en tu equipo
+9. Sigue funcionando en la bandeja con la ventana cerrada
+10. Inicio opcional con Windows, en la bandeja
+11. Sesiones y minutos de enfoque de hoy
+12. Tema claro y oscuro, según Windows
+13. Interfaz en 14 idiomas
+14. Sin cuenta, sin anuncios, sin telemetría, sin conexión a Internet
+15. Gratis
 
 ## Search terms (up to 7, max 30 characters each, max 21 words in total)
 

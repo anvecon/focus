@@ -54,7 +54,7 @@ Taskleiste > Andere Infobereichsymbole ein; die App öffnet diese Seite für Sie
 
 ## What's new in this version (max 1,500 characters)
 
-Erste Version.
+Version 0.2.0: ein optionaler Hintergrundklang während des Fokus, der Ablenkungen überdeckt. Wähle weißes, rosa oder braunes Rauschen, Regen, Wellen oder einen Ventilator oder ruhige Musik ohne Gesang: Ambient, ruhiges Klavier, Lo-fi oder Spieluhr. Die Klänge werden auf deinem Computer erzeugt; es gibt keine Audiodateien und weiterhin keine Internetverbindung. Klang und Lautstärke wählst du in den Einstellungen, ein- und ausschalten geht auch über das Tray-Menü. Beim Anhalten und in Pausen wird er sanft ausgeblendet, außer du lässt ihn auch in Pausen laufen.
 
 ## Product features (up to 20, max 200 characters each)
 
@@ -65,13 +65,14 @@ Erste Version.
 5. Globales Tastenkürzel Ctrl+Alt+P zum Starten oder Anhalten aus jeder App
 6. Pausen können automatisch starten; der Fokus wartet auf Sie
 7. Windows-Benachrichtigung und kurzer Ton am Ende jeder Phase
-8. Läuft bei geschlossenem Fenster im Infobereich weiter
-9. Optional: Start mit Windows, im Infobereich
-10. Heutige Fokusphasen und Minuten
-11. Helles und dunkles Design, passend zu Windows
-12. 14 Sprachen für die Oberfläche
-13. Kein Konto, keine Werbung, keine Telemetrie, keine Internetverbindung
-14. Kostenlos
+8. Optionaler Hintergrundklang im Fokus: Rauschen, Regen, Wellen, Ventilator oder ruhige Musik ohne Gesang, auf deinem Computer erzeugt
+9. Läuft bei geschlossenem Fenster im Infobereich weiter
+10. Optional: Start mit Windows, im Infobereich
+11. Heutige Fokusphasen und Minuten
+12. Helles und dunkles Design, passend zu Windows
+13. 14 Sprachen für die Oberfläche
+14. Kein Konto, keine Werbung, keine Telemetrie, keine Internetverbindung
+15. Kostenlos
 
 ## Search terms (up to 7, max 30 characters each, max 21 words in total)
 

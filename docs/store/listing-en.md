@@ -52,7 +52,7 @@ opens that page for you.
 
 ## What's new in this version (max 1,500 characters)
 
-First release.
+Version 0.2.0: an optional background sound during focus to mask distractions. Choose white, pink or brown noise, rain, waves or a fan, or calm music without lyrics: ambient, calm piano, lo-fi or music box. The sounds are generated on your computer; there are no sound files and still no internet connection. Pick a sound and its volume in Settings, or switch it on and off from the tray menu. It fades out when you pause and during breaks, unless you choose to keep it playing through breaks.
 
 ## Product features (up to 20, max 200 characters each)
 
@@ -63,13 +63,14 @@ First release.
 5. Global shortcut Ctrl+Alt+P to start or pause from any app
 6. Breaks can start automatically; focus waits for you
 7. Windows notification and a short chime when a phase ends
-8. Keeps running in the tray when the window is closed
-9. Optional start with Windows, in the tray
-10. Today's focus sessions and minutes
-11. Light and dark theme, following Windows
-12. 14 UI languages
-13. No account, no ads, no telemetry, no internet connection
-14. Free
+8. Optional background sound during focus: noise, rain, waves, fan or calm music without lyrics, generated on your computer
+9. Keeps running in the tray when the window is closed
+10. Optional start with Windows, in the tray
+11. Today's focus sessions and minutes
+12. Light and dark theme, following Windows
+13. 14 UI languages
+14. No account, no ads, no telemetry, no internet connection
+15. Free
 
 ## Search terms (up to 7, max 30 characters each, max 21 words in total)
 

@@ -53,7 +53,7 @@ Outros ícones da bandeja do sistema; o app abre essa página para você.
 
 ## What's new in this version (max 1,500 characters)
 
-Primeira versão.
+Versão 0.2.0: um som de fundo opcional durante o foco para abafar distrações. Escolha ruído branco, rosa ou marrom, chuva, ondas ou um ventilador, ou música calma sem letra: ambiente, piano calmo, lo-fi ou caixinha de música. Os sons são gerados no seu computador; não há arquivos de áudio e continua sem conexão com a internet. Escolha o som e o volume nas Configurações, ou ligue e desligue pelo menu da bandeja. Ele some suavemente ao pausar e durante as pausas, a menos que você escolha mantê-lo tocando nas pausas.
 
 ## Product features (up to 20, max 200 characters each)
 
@@ -64,13 +64,14 @@ Primeira versão.
 5. Atalho global Ctrl+Alt+P para iniciar ou pausar de qualquer app
 6. As pausas podem começar sozinhas; o foco espera por você
 7. Notificação do Windows e um som curto ao fim de cada fase
-8. Continua rodando na bandeja quando a janela é fechada
-9. Início opcional com o Windows, na bandeja
-10. Sessões de foco e minutos de hoje
-11. Tema claro e escuro, acompanhando o Windows
-12. Interface em 14 idiomas
-13. Sem conta, anúncios, telemetria ou conexão com a internet
-14. Grátis
+8. Som de fundo opcional durante o foco: ruído, chuva, ondas, ventilador ou música calma sem letra, gerados no seu computador
+9. Continua rodando na bandeja quando a janela é fechada
+10. Início opcional com o Windows, na bandeja
+11. Sessões de foco e minutos de hoje
+12. Tema claro e escuro, acompanhando o Windows
+13. Interface em 14 idiomas
+14. Sem conta, anúncios, telemetria ou conexão com a internet
+15. Grátis
 
 ## Search terms (up to 7, max 30 characters each, max 21 words in total)
 

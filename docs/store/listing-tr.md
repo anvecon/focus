@@ -52,7 +52,7 @@ Anvecon Focus'u bir kez aç; uygulama bu sayfayı senin için açar.
 
 ## What's new in this version (max 1,500 characters)
 
-İlk sürüm.
+0.2.0 sürümü: odak sırasında dikkat dağıtan sesleri bastırmak için isteğe bağlı arka plan sesi. Beyaz, pembe ya da kahverengi gürültü, yağmur, dalgalar, vantilatör ya da sözsüz sakin müzik seç: ambiyans, sakin piyano, lo-fi veya müzik kutusu. Sesler bilgisayarında üretilir; ses dosyası yok, internet bağlantısı yine yok. Sesi ve düzeyini Ayarlar'dan seç ya da tepsi menüsünden aç/kapa. Duraklatınca ve molada yumuşakça susar; istersen molada da çalmaya devam eder.
 
 ## Product features (up to 20, max 200 characters each)
 
@@ -63,13 +63,14 @@ Anvecon Focus'u bir kez aç; uygulama bu sayfayı senin için açar.
 5. Ctrl+Alt+P ile her uygulamadan başlat veya duraklat
 6. Molalar kendiliğinden başlayabilir; odak seni bekler
 7. Aşama bitince Windows bildirimi ve kısa bir ses
-8. Pencere kapanınca tepside çalışmaya devam eder
-9. İsteğe bağlı: Windows açılınca tepside başlar
-10. Bugünkü odak seansları ve dakikalar
-11. Windows'a uyan açık ve koyu tema
-12. 14 arayüz dili
-13. Hesap, reklam, telemetri ve internet bağlantısı yok
-14. Ücretsiz
+8. İsteğe bağlı arka plan sesi: gürültü, yağmur, dalgalar, vantilatör ya da sözsüz sakin müzik; bilgisayarında üretilir
+9. Pencere kapanınca tepside çalışmaya devam eder
+10. İsteğe bağlı: Windows açılınca tepside başlar
+11. Bugünkü odak seansları ve dakikalar
+12. Windows'a uyan açık ve koyu tema
+13. 14 arayüz dili
+14. Hesap, reklam, telemetri ve internet bağlantısı yok
+15. Ücretsiz
 
 ## Search terms (up to 7, max 30 characters each, max 21 words in total)
 

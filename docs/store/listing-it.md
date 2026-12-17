@@ -55,7 +55,7 @@ quella pagina per te.
 
 ## What's new in this version (max 1,500 characters)
 
-Prima versione.
+Versione 0.2.0: un suono di sottofondo facoltativo durante la concentrazione per coprire le distrazioni. Scegli rumore bianco, rosa o marrone, pioggia, onde o un ventilatore, oppure musica calma senza testo: ambient, pianoforte calmo, lo-fi o carillon. I suoni vengono generati sul tuo computer; nessun file audio e ancora nessuna connessione a Internet. Scegli il suono e il volume nelle Impostazioni, oppure attivalo e disattivalo dal menu dell’area di notifica. Sfuma quando metti in pausa e durante le pause, a meno che tu non scelga di lasciarlo suonare anche nelle pause.
 
 ## Product features (up to 20, max 200 characters each)
 
@@ -66,13 +66,14 @@ Prima versione.
 5. Scorciatoia globale Ctrl+Alt+P per avviare o mettere in pausa da qualsiasi app
 6. Le pause possono avviarsi da sole; il focus ti aspetta
 7. Notifica di Windows e breve suono alla fine di ogni fase
-8. Continua nell'area di notifica quando chiudi la finestra
-9. Avvio facoltativo con Windows, nell'area di notifica
-10. Sessioni di focus e minuti di oggi
-11. Tema chiaro e scuro, in linea con Windows
-12. Interfaccia in 14 lingue
-13. Niente account, pubblicità, telemetria né connessione a Internet
-14. Gratuito
+8. Suono di sottofondo facoltativo durante la concentrazione: rumore, pioggia, onde, ventilatore o musica calma senza testo, generati sul tuo computer
+9. Continua nell'area di notifica quando chiudi la finestra
+10. Avvio facoltativo con Windows, nell'area di notifica
+11. Sessioni di focus e minuti di oggi
+12. Tema chiaro e scuro, in linea con Windows
+13. Interfaccia in 14 lingue
+14. Niente account, pubblicità, telemetria né connessione a Internet
+15. Gratuito
 
 ## Search terms (up to 7, max 30 characters each, max 21 words in total)
 

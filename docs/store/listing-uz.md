@@ -53,7 +53,7 @@ bo‘limida Anvecon Focus’ni bir marta yoqing; ilova bu sahifani siz uchun och
 
 ## What's new in this version (max 1,500 characters)
 
-Birinchi versiya.
+0.2.0 versiyasi: chalg‘ituvchi tovushlarni bosish uchun diqqat vaqtida ixtiyoriy fon ovozi. Oq, pushti yoki jigarrang shovqin, yomg‘ir, to‘lqinlar, ventilyator yoki so‘zsiz sokin musiqani tanlang: ambient, sokin pianino, lo-fi yoki musiqa qutisi. Ovozlar kompyuteringizda yaratiladi: ovoz fayllari yo‘q, internet ulanishi hamon yo‘q. Ovoz va balandligini Sozlamalarda tanlang yoki tray menyusidan yoqing/o‘chiring. Pauza qilganda va tanaffuslarda sekin o‘chadi, agar tanaffuslarda ham chalinishini tanlamagan bo‘lsangiz.
 
 ## Product features (up to 20, max 200 characters each)
 
@@ -64,13 +64,14 @@ Birinchi versiya.
 5. Istalgan ilovadan boshlash yoki pauza uchun Ctrl+Alt+P global tugmalar birikmasi
 6. Tanaffuslar avtomatik boshlanishi mumkin; diqqat sizni kutadi
 7. Bosqich tugaganda Windows bildirishnomasi va qisqa ovoz
-8. Oyna yopilganda trayda ishlashda davom etadi
-9. Ixtiyoriy: Windows bilan birga trayda ishga tushish
-10. Bugungi diqqat seanslari va daqiqalar
-11. Windows’ga mos yorug‘ va qorong‘i mavzu
-12. 14 interfeys tili
-13. Hisob, reklama, telemetriya va internet ulanishi yo‘q
-14. Bepul
+8. Diqqat vaqtida ixtiyoriy fon ovozi: shovqin, yomg‘ir, to‘lqinlar, ventilyator yoki so‘zsiz sokin musiqa, kompyuteringizda yaratiladi
+9. Oyna yopilganda trayda ishlashda davom etadi
+10. Ixtiyoriy: Windows bilan birga trayda ishga tushish
+11. Bugungi diqqat seanslari va daqiqalar
+12. Windows’ga mos yorug‘ va qorong‘i mavzu
+13. 14 interfeys tili
+14. Hisob, reklama, telemetriya va internet ulanishi yo‘q
+15. Bepul
 
 ## Search terms (up to 7, max 30 characters each, max 21 words in total)
 

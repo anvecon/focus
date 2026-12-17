@@ -52,7 +52,7 @@ nişanları bölməsində Anvecon Focus-u bir dəfə aktiv et; tətbiq bu səhif
 
 ## What's new in this version (max 1,500 characters)
 
-İlk buraxılış.
+0.2.0 versiyası: diqqəti yayındıran səsləri örtmək üçün fokus zamanı istəyə bağlı fon səsi. Ağ, çəhrayı və ya qəhvəyi səs-küy, yağış, dalğalar, ventilyator, yaxud sözsüz sakit musiqi seç: ambient, sakit piano, lo-fi və ya musiqi qutusu. Səslər kompüterində yaradılır; səs faylı yoxdur, internet bağlantısı yenə yoxdur. Səsi və səviyyəsini Parametrlərdə seç, ya da sistem tepsisi menyusundan aç/bağla. Fasilə verəndə və fasilələrdə yavaşca susur; istəsən fasilələrdə də çalmağa davam edir.
 
 ## Product features (up to 20, max 200 characters each)
 
@@ -63,13 +63,14 @@ nişanları bölməsində Anvecon Focus-u bir dəfə aktiv et; tətbiq bu səhif
 5. Ctrl+Alt+P qısayolu ilə istənilən tətbiqdən başlat və ya dayandır
 6. Fasilələr avtomatik başlaya bilər; fokus səni gözləyir
 7. Mərhələ bitəndə Windows bildirişi və qısa səs
-8. Pəncərə bağlananda nimçədə işləməyə davam edir
-9. İstəyə görə: Windows açılanda nimçədə başlayır
-10. Bu günün fokus seansları və dəqiqələri
-11. Windows-a uyğun açıq və tünd mövzu
-12. 14 interfeys dili
-13. Hesab, reklam, telemetriya və internet bağlantısı yoxdur
-14. Pulsuz
+8. Fokus zamanı istəyə bağlı fon səsi: səs-küy, yağış, dalğalar, ventilyator və ya sözsüz sakit musiqi, kompüterində yaradılır
+9. Pəncərə bağlananda nimçədə işləməyə davam edir
+10. İstəyə görə: Windows açılanda nimçədə başlayır
+11. Bu günün fokus seansları və dəqiqələri
+12. Windows-a uyğun açıq və tünd mövzu
+13. 14 interfeys dili
+14. Hesab, reklam, telemetriya və internet bağlantısı yoxdur
+15. Pulsuz
 
 ## Search terms (up to 7, max 30 characters each, max 21 words in total)
 

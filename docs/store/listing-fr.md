@@ -57,7 +57,7 @@ ouvre cette page pour vous.
 
 ## What's new in this version (max 1,500 characters)
 
-Première version.
+Version 0.2.0 : un son d’ambiance facultatif pendant la concentration pour masquer les distractions. Choisissez un bruit blanc, rose ou brun, la pluie, les vagues ou un ventilateur, ou une musique calme sans paroles : ambient, piano calme, lo-fi ou boîte à musique. Les sons sont générés sur votre ordinateur ; aucun fichier audio et toujours aucune connexion Internet. Choisissez le son et son volume dans les Paramètres, ou activez-le et désactivez-le depuis le menu de la zone de notification. Il s’estompe à la pause et pendant les pauses, sauf si vous choisissez de le garder pendant les pauses.
 
 ## Product features (up to 20, max 200 characters each)
 
@@ -68,13 +68,14 @@ Première version.
 5. Raccourci global Ctrl+Alt+P pour démarrer ou mettre en pause depuis n’importe quelle application
 6. Les pauses peuvent démarrer automatiquement ; la concentration vous attend
 7. Notification Windows et court son à la fin de chaque phase
-8. Continue dans la zone de notification quand la fenêtre est fermée
-9. Démarrage facultatif avec Windows, dans la zone de notification
-10. Sessions et minutes de concentration du jour
-11. Thème clair et sombre, comme Windows
-12. Interface en 14 langues
-13. Sans compte, sans publicité, sans télémétrie, sans connexion Internet
-14. Gratuit
+8. Son d’ambiance facultatif pendant la concentration : bruit, pluie, vagues, ventilateur ou musique calme sans paroles, générés sur votre ordinateur
+9. Continue dans la zone de notification quand la fenêtre est fermée
+10. Démarrage facultatif avec Windows, dans la zone de notification
+11. Sessions et minutes de concentration du jour
+12. Thème clair et sombre, comme Windows
+13. Interface en 14 langues
+14. Sans compte, sans publicité, sans télémétrie, sans connexion Internet
+15. Gratuit
 
 ## Search terms (up to 7, max 30 characters each, max 21 words in total)
 
