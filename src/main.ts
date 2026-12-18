@@ -83,6 +83,28 @@ function fillSoundSelect(): void {
     sel.append(group)
   }
   sel.value = settings.bgSound
+  // The same list in the timer view's sound panel.
+  $('pop-bgSound').innerHTML = sel.innerHTML
+  renderSoundButton()
+}
+
+/** Timer view: speaker button (accent when a sound is chosen) and its panel. */
+function renderSoundButton(): void {
+  const on = settings.bgSound !== 'off'
+  const btn = $('btn-sound')
+  btn.innerHTML = on ? icons.speaker : icons.speakerOff
+  btn.classList.toggle('on', on)
+  const label = on ? `${t.bgSound}: ${t[SOUND_KEYS[settings.bgSound as SoundId]]}` : t.bgSound
+  btn.title = label
+  btn.setAttribute('aria-label', label)
+  $<HTMLSelectElement>('pop-bgSound').value = settings.bgSound
+  $<HTMLInputElement>('pop-bgVolume').value = String(settings.bgVolume)
+}
+
+function showSoundPop(open: boolean): void {
+  $('sound-pop').hidden = !open
+  $('btn-sound').setAttribute('aria-expanded', String(open))
+  if (open) $('pop-bgSound').focus()
 }
 
 /** Background sound follows the timer: audible only while a focus (or, if chosen, a break) runs. */
@@ -142,6 +164,7 @@ async function applySettings(next: Settings, persist: boolean): Promise<void> {
   settings = next
   t = dicts[resolveLang(settings.lang, navigator.languages)]
   player.setVolume(settings.bgVolume)
+  renderSoundButton()
   if (bgChanged) await invoke('set_bg_sound', { on: settings.bgSound !== 'off' })
   render(await invoke<Snapshot>('set_config', { config: toTimerConfig(settings) }))
   if (langChanged) {
@@ -183,6 +206,7 @@ function readSettingsForm(): Settings {
 }
 
 function showView(name: 'timer' | 'settings'): void {
+  showSoundPop(false)
   $('view-timer').hidden = name !== 'timer'
   $('view-settings').hidden = name !== 'settings'
   if (name === 'settings') fillSettingsForm()
@@ -240,6 +264,7 @@ function wire(): void {
   $('btn-settings').innerHTML = icons.settings
   $('btn-back').innerHTML = icons.back
   $('bg-icon').innerHTML = icons.speaker
+  $('pop-icon').innerHTML = icons.speaker
   $('btn-mini').innerHTML = icons.mini
   $('btn-min').innerHTML = icons.minimize
   $('btn-close').innerHTML = icons.close
@@ -283,10 +308,31 @@ function wire(): void {
     await applySettings(readSettingsForm(), true)
     fillSettingsForm()
   })
-  // Live volume while the slider moves; 'change' above saves it on release.
-  $('set-bgVolume').addEventListener('input', (e) => player.setVolume(Number((e.target as HTMLInputElement).value)))
+  // Live volume while the slider moves; 'change' saves it on release.
+  for (const id of ['set-bgVolume', 'pop-bgVolume']) {
+    $(id).addEventListener('input', (e) => player.setVolume(Number((e.target as HTMLInputElement).value)))
+  }
+
+  // Timer view sound panel: same settings as the Settings page.
+  $('btn-sound').onclick = (e) => {
+    e.stopPropagation()
+    showSoundPop($('sound-pop').hidden === true)
+  }
+  $('sound-pop').addEventListener('change', async () => {
+    const bgSound = $<HTMLSelectElement>('pop-bgSound').value
+    const bgVolume = Number($<HTMLInputElement>('pop-bgVolume').value)
+    await applySettings(sanitize({ ...settings, bgSound, bgVolume }), true)
+  })
+  document.addEventListener('click', (e) => {
+    if (!$('sound-pop').hidden && !$('sound-pop').contains(e.target as Node) && e.target !== $('btn-sound')) showSoundPop(false)
+  })
 
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !$('sound-pop').hidden) {
+      showSoundPop(false)
+      $('btn-sound').focus()
+      return
+    }
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
     if (e.code === 'Space') {
       e.preventDefault()

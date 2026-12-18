@@ -52,7 +52,17 @@
 
         <footer class="footer">
           <span id="today"></span>
-          <button class="link" id="btn-settings" data-i18n-title="settings"></button>
+          <div class="footer-actions">
+            <button class="link" id="btn-sound" data-i18n-title="bgSound" aria-haspopup="true" aria-expanded="false"></button>
+            <button class="link" id="btn-settings" data-i18n-title="settings"></button>
+          </div>
+          <div class="sound-pop" id="sound-pop" hidden>
+            <select id="pop-bgSound" data-i18n-title="bgSound"></select>
+            <div class="sound-pop-vol">
+              <span class="bg-icon" id="pop-icon"></span>
+              <input type="range" min="0" max="100" step="1" id="pop-bgVolume" data-i18n-title="bgVolume" />
+            </div>
+          </div>
         </footer>
       </main>
 

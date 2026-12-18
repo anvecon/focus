@@ -169,6 +169,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--muted);
   font-size: 12.5px;
 }
+.footer { position: relative; }
+.footer-actions { display: flex; gap: 2px; }
+#btn-sound.on { color: var(--accent); }
+.sound-pop {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  z-index: 5;
+}
+.sound-pop[hidden] { display: none; }
+.sound-pop select { padding: 5px 8px; font-size: 12.5px; }
+.sound-pop-vol { display: flex; align-items: center; gap: 8px; }
+.sound-pop-vol input { flex: 1; min-width: 0; accent-color: var(--accent); }
 .link { border: 0; background: transparent; color: var(--muted); padding: 6px; border-radius: 8px; display: grid; }
 .link:hover { background: var(--line); color: var(--text); }
 
